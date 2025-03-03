@@ -9,7 +9,7 @@ mkdir ~/Tools/
 git clone https://github.com/centre-pathogen-genomics/CPGIH_Utility.git ~/Tools/CPGIH_Utility
 ```
 
-If you are using the MDU servers is it easiest to just load my conda env - it should set all the paths correctly.  
+If you are using the CPG servers is it easiest to just load my conda env - it should set all the paths correctly.  
 
 ```bash
 conda activate /home/cwwalsh/miniconda3/envs/cpgih_utility
@@ -17,7 +17,7 @@ conda activate /home/cwwalsh/miniconda3/envs/cpgih_utility
 
 Alternatively you can make your own conda environment.  
 
-Following these steps should give you one that does everything - you will need to install your own databases for [Kraken2](https://benlangmead.github.io/aws-indexes/k2) and [emu](https://github.com/treangenlab/emu) (see below for instructions) or modify the scripts to use existing ones.  
+Following these steps should give you one that does everything - you will need to install your own databases for [Kraken2](https://benlangmead.github.io/aws-indexes/k2) and [emu](https://github.com/treangenlab/emu) (🚧 link to databases page) or modify the scripts to use existing ones.  
 
 ```bash
 # create a conda environment into which you will install the software
