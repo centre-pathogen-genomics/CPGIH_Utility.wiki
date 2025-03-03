@@ -49,6 +49,7 @@ A lot of information will be printed to the screen while this runs, but we shoul
 
 ```
 tree seq_illumina_001_qc/
+
 seq_illumina_001_qc/
 ├── assembly_stats.tsv
 ├── KRAKEN
@@ -76,6 +77,18 @@ seq_illumina_001_qc/
 └── summary.tsv
 
 2 directories, 22 files
+```
+
+And you can look at the `summary.tsv` output using `csvtk pretty`
+
+```bash
+csvtk pretty -t seq_illumina_001_qc/summary.tsv 
+
+file       readpairs   min_len   avg_len   max_len   N50   contigs   assembly_length   assembly_N50   species1                             species2                               species3                        
+--------   ---------   -------   -------   -------   ---   -------   ---------------   ------------   ----------------------------------   ------------------------------------   --------------------------------
+sample01   1470217     35        126.2     151       150   115       4703057           286514         Enterobacter hormaechei_A (98.68%)   Enterobacter quasihormaechei (0.17%)   Enterobacter bugandensis (0.15%)
+sample02   1470217     35        126.2     151       150   115       4703057           286514         Enterobacter hormaechei_A (98.68%)   Enterobacter quasihormaechei (0.17%)   Enterobacter bugandensis (0.15%)
+sample03   1470217     35        126.2     151       150   115       4703057           286514         Enterobacter hormaechei_A (98.68%)   Enterobacter quasihormaechei (0.17%)   Enterobacter bugandensis (0.15%)
 ```
 
 Notes:  
