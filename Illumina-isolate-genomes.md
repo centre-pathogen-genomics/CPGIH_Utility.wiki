@@ -1,6 +1,7 @@
 ### Introduction
 
 The `illumina_genomesqc.sh` script is designed to perform quality control on whole genome sequencing data of bacterial isolates.  
+
 It processes input FASTQ reads, assigns taxonomy using [Kraken2](https://github.com/DerrickWood/kraken2) and generates a draft assembly with [SPAdes](https://github.com/ablab/spades). 
 
 It outputs a directory with sub-directories containing outputs from Kraken2 (taxonomic profiles) and Spades (assembled genomes).  
@@ -18,6 +19,7 @@ It will also generate a single `summary.tsv` file which describes, for each samp
 ### Instructions
 #### 1. Prepare input files
 Ensure you have input FASTQ files in a single directory 
+
 #### 2. Create a names file
 This is a file containing a list of sample names you want to process, one per line
 ```
@@ -25,6 +27,7 @@ sample01
 sample02
 sample03
 ```
+
 #### 3. Run the script
 Execute the script with the following command
 ```bash
@@ -35,8 +38,9 @@ Execute the script with the following command
 
 ### Example:
 
-We performed Illumina sequencing on 10 bacterial isolates and the data is stored in a directory called `seq_illumina_001`.  
-We want to run the script on three of these samples for quality control.  
+You have performed Illumina whole genome sequencing on 10 bacterial isolates and the data is stored in a directory called `seq_illumina_001`.  
+
+You want to run the script on three of these samples for quality control.  
 
 #### Input directory structure
 ```bash
@@ -51,21 +55,24 @@ sample02_S2_R2_001.fastq.gz  sample04_S4_R2_001.fastq.gz  sample06_S6_R2_001.fas
 ```bash
 echo -e "sample01\nsample02\nsample03" > names
 ```
+
 This can also be done on the command line using a text editor like [emacs](https://www.gnu.org/software/emacs/tour/) or [vim](https://www.linuxfoundation.org/blog/blog/classic-sysadmin-vim-101-a-beginners-guide-to-vim), or uploaded from a notepad document.  
-Be careful when uploading files from Microsoft programs like Word or Excel as they can have additional hidden formatting.  
+Be careful when uploading files from programs like Word or Excel as they can have additional hidden formatting.  
 This additional formatting can usually be stripped like so:
 ```bash
-dos2unix names
+dos2unix names # if you are using a Windows PC
+mac2unix names # if you are using a Mac
 ```
+
 #### Run the script
 
 ```bash
 ~/Tools/CPGIH_Utility/Scripts/illumina_genomesqc.sh names seq_illumina_001/ seq_illumina_001_qc/
 ```
+
 #### Output directory structure
 A lot of information will be printed to the screen while this runs, but we should be left with an output directory called `seq_illumina_001_qc/`.  
 We can inspect this with the `tree` command  
-
 ```
 tree seq_illumina_001_qc/
 
