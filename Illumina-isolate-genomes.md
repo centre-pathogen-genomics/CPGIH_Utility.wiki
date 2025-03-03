@@ -1,10 +1,13 @@
 The `illumina_genomesqc.sh` script will take the input FASTQ reads, assign taxonomy to the reads using [Kraken2](https://github.com/DerrickWood/kraken2) and generate a draft assembly with [SPAdes](https://github.com/ablab/spades).  
-Expected output is a directory with subdirectories for Kraken2 and Spades outputs - taxonomic profiles and assembled genomes respectively.  The user will likely be interested in the file `summary.tsv` which describes, for each sample: 
+
+It will output a directory containing subdirectories for outputs from Kraken2 (taxonomic profiles) and Spades (assembled genomes).  
+
+It will also contain a single `summary.tsv` file which describes, for each sample: 
 - the number of input FASTQ read pairs
-- the distribution of the read lengths (min, average, max, N50) 
-- the number of contigs in the final assembly
+- the distribution of input FASTQ read lengths (min, average, max, N50) 
+- the number of [contigs](https://en.wikipedia.org/wiki/Contig) in the final assembly
 - total assembly length
-- assembly N50
+- assembly [N50](https://en.wikipedia.org/wiki/N50,_L50,_and_related_statistics#N50)
 - top 3 most abundant species as detected by Kraken2 
 
 When running the script, three positional arguments are required:
@@ -13,6 +16,36 @@ When running the script, three positional arguments are required:
 3. The output directory you want to create 
 
 Example:
+
+We performed Illumina sequencing on 10 bacterial isolates and the data is stored in a directory called `seq_illumina_001`.  
+We want to run the `illumina_genomesqc` script on three of these samples for quality control.  
+
+The input directory will look like this: 
 ```bash
-bash ~/Tools/CPGIH_Utility/Scripts/illumina_genomesqc.sh names inputdirectory outputdirectory
+ls seq_illumina_001/
+sample01_S1_R1_001.fastq.gz  sample03_S3_R1_001.fastq.gz  sample05_S4_R1_001.fastq.gz  sample07_S7_R1_001.fastq.gz  sample09_S9_R1_001.fastq.gz
+sample01_S1_R2_001.fastq.gz  sample03_S3_R2_001.fastq.gz  sample05_S5_R2_001.fastq.gz  sample07_S7_R2_001.fastq.gz  sample09_S9_R2_001.fastq.gz
+sample02_S2_R1_001.fastq.gz  sample04_S4_R1_001.fastq.gz  sample06_S6_R1_001.fastq.gz  sample08_S8_R1_001.fastq.gz  sample10_S10_R1_001.fastq.gz
+sample02_S2_R2_001.fastq.gz  sample04_S4_R2_001.fastq.gz  sample06_S6_R2_001.fastq.gz  sample08_S8_R2_001.fastq.gz  sample10_S10_R2_001.fastq.gz
+```
+
+We need to create a `names` file that looks like this:
+```
+sample01
+sample02
+sample03
+
+```
+One sample per line, with an empty line at the bottom.  
+
+We then call the quality control script, providing the `names` file, the path to the input directory, and the name of (and, optionally, path to) the output directory we want to create.  
+
+```bash
+~/Tools/CPGIH_Utility/Scripts/illumina_genomesqc.sh names /home/cpgih/seq_illumina_001/ seq_illumina_001_qc/
+```
+
+A lot of information will be printed to the screen while this runs, but we should be left with an output directory called `seq_illumina_001_qc/` can we can inspect with the `ls` command  
+
+```
+
 ```
