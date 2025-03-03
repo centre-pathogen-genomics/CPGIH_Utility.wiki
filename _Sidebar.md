@@ -10,3 +10,6 @@
     - ### [[Illumina isolate genomes]]
     - ### [[ONT isolate genomes]]
     - ### [[ONT 16S amplicons]]
+    - ### [[Illumina metagenomes]]
+    - ### [[ONT metagenomes]]
+    - ### [[EMP V4 amplicons]]
