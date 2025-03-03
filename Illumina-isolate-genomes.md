@@ -1,6 +1,8 @@
-The `illumina_genomesqc.sh` script will take the input FASTQ reads, assign taxonomy to the reads using [Kraken2](https://github.com/DerrickWood/kraken2) and generate a draft assembly with [SPAdes](https://github.com/ablab/spades).  
+The `illumina_genomesqc.sh` script is used to perform some light quality control sample whole genome sequencing of bacterial isolates.  
 
-It will output a directory containing subdirectories for outputs from Kraken2 (taxonomic profiles) and Spades (assembled genomes).  
+It accepts input FASTQ reads, assigns taxonomy to the reads using [Kraken2](https://github.com/DerrickWood/kraken2) and generates a draft assembly with [SPAdes](https://github.com/ablab/spades).  
+
+It outputs a directory containing subdirectories for outputs from Kraken2 (taxonomic profiles) and Spades (assembled genomes).  
 
 It will also contain a single `summary.tsv` file which describes, for each sample: 
 - the number of input FASTQ read pairs
@@ -34,9 +36,8 @@ We need to create a `names` file that looks like this:
 sample01
 sample02
 sample03
-
 ```
-One sample per line, with an empty line at the bottom.  
+One sample per line.
 
 We then call the quality control script, providing the `names` file, the path to the input directory, and the name of (and, optionally, path to) the output directory we want to create.  
 
@@ -49,3 +50,11 @@ A lot of information will be printed to the screen while this runs, but we shoul
 ```
 
 ```
+
+Notes:  
+* Samples with empty FASTQ read files will be removed from the analysis
+* The script will return and error and quit if any of these conditions are met:
+    * names file does not exist
+    * input directory does not exist
+    * output directory already exists
+    * any input FASTQ files do not exist
