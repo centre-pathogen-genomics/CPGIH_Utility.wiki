@@ -1,1 +1,9 @@
-- [[Home]]
+- ### [[Home]]
+- ### Data Processing
+    - #### [[ONT FASTQ backup]]
+    - #### [[ONT FASTQ merge and rename]]
+    - #### [[Tidy public HTML directory]]
+- ### Quality control and preliminary analysis
+    - #### [[Illumina isolate genomes]]
+    - #### [[ONT isolate genomes]]
+    - #### [[ONT 16S amplicons]]
