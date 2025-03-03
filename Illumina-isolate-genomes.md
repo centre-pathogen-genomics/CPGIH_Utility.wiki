@@ -1,28 +1,44 @@
-The `illumina_genomesqc.sh` script is used to perform some light quality control sample whole genome sequencing of bacterial isolates.  
+### Introduction
 
-It accepts input FASTQ reads, assigns taxonomy to the reads using [Kraken2](https://github.com/DerrickWood/kraken2) and generates a draft assembly with [SPAdes](https://github.com/ablab/spades).  
+The `illumina_genomesqc.sh` script is designed to perform quality control on whole genome sequencing data of bacterial isolates.  
+It processes input FASTQ reads, assigns taxonomy using [Kraken2](https://github.com/DerrickWood/kraken2) and generates a draft assembly with [SPAdes](https://github.com/ablab/spades). 
 
-It outputs a directory containing subdirectories for outputs from Kraken2 (taxonomic profiles) and Spades (assembled genomes).  
+It outputs a directory with sub-directories containing outputs from Kraken2 (taxonomic profiles) and Spades (assembled genomes).  
 
-It will also contain a single `summary.tsv` file which describes, for each sample: 
+It will also generate a single `summary.tsv` file which describes, for each sample: 
 - the number of input FASTQ read pairs
 - the distribution of input FASTQ read lengths (min, average, max, N50) 
 - the number of [contigs](https://en.wikipedia.org/wiki/Contig) in the final assembly
 - total assembly length
 - assembly [N50](https://en.wikipedia.org/wiki/N50,_L50,_and_related_statistics#N50)
-- top 3 most abundant species as detected by Kraken2 
+- top 3 most abundant species as detected by Kraken2  
 
-When running the script, three positional arguments are required:
-1. A file listing the basenames you want to include (the name of the sample), one per line
-2. The path to the directory containing the `fastq.gz` reads
-3. The output directory you want to create 
+***
 
-Example:
+### Instructions
+#### 1. Prepare input files
+Ensure you have input FASTQ files in a single directory 
+#### 2. Create a names file
+This is a file containing a list of sample names you want to process, one per line
+```
+sample01
+sample02
+sample03
+```
+#### 3. Run the script
+Execute the script with the following command
+```bash
+~/Tools/CPGIH_Utility/Scripts/illumina_genomesqc.sh names /path/to/input_directory/ /path/to/output_directory/
+```
+
+***
+
+### Example:
 
 We performed Illumina sequencing on 10 bacterial isolates and the data is stored in a directory called `seq_illumina_001`.  
-We want to run the `illumina_genomesqc` script on three of these samples for quality control.  
+We want to run the script on three of these samples for quality control.  
 
-The input directory will look like this: 
+#### Input directory structure
 ```bash
 ls seq_illumina_001/
 sample01_S1_R1_001.fastq.gz  sample03_S3_R1_001.fastq.gz  sample05_S4_R1_001.fastq.gz  sample07_S7_R1_001.fastq.gz  sample09_S9_R1_001.fastq.gz
@@ -31,21 +47,24 @@ sample02_S2_R1_001.fastq.gz  sample04_S4_R1_001.fastq.gz  sample06_S6_R1_001.fas
 sample02_S2_R2_001.fastq.gz  sample04_S4_R2_001.fastq.gz  sample06_S6_R2_001.fastq.gz  sample08_S8_R2_001.fastq.gz  sample10_S10_R2_001.fastq.gz
 ```
 
-We need to create a `names` file that looks like this:
+#### Create names file
+```bash
+echo -e "sample01\nsample02\nsample03" > names
 ```
-sample01
-sample02
-sample03
+This can also be done on the command line using a text editor like [emacs](https://www.gnu.org/software/emacs/tour/) or [vim](https://www.linuxfoundation.org/blog/blog/classic-sysadmin-vim-101-a-beginners-guide-to-vim), or uploaded from a notepad document.  
+Be careful when uploading files from Microsoft programs like Word or Excel as they can have additional hidden formatting.  
+This additional formatting can usually be stripped like so:
+```bash
+dos2unix names
 ```
-One sample per line.
-
-We then call the quality control script, providing the `names` file, the path to the input directory, and the name of (and, optionally, path to) the output directory we want to create.  
+#### Run the script
 
 ```bash
-~/Tools/CPGIH_Utility/Scripts/illumina_genomesqc.sh names /home/cpgih/seq_illumina_001/ seq_illumina_001_qc/
+~/Tools/CPGIH_Utility/Scripts/illumina_genomesqc.sh names seq_illumina_001/ seq_illumina_001_qc/
 ```
-
-A lot of information will be printed to the screen while this runs, but we should be left with an output directory called `seq_illumina_001_qc/` can we can inspect with the `tree` command  
+#### Output directory structure
+A lot of information will be printed to the screen while this runs, but we should be left with an output directory called `seq_illumina_001_qc/`.  
+We can inspect this with the `tree` command  
 
 ```
 tree seq_illumina_001_qc/
@@ -79,7 +98,7 @@ seq_illumina_001_qc/
 2 directories, 22 files
 ```
 
-And you can look at the `summary.tsv` output using `csvtk pretty`.  
+Use `csvtk pretty` to view the `summary.tsv` output. 
 Note: the summary below is just an example I put together using the same input FASTQ files three times with different names, all the summary statistics will not be identical in real data.
 
 ```bash
@@ -91,6 +110,8 @@ sample01   1470217     35        126.2     151       150   115       4703057    
 sample02   1470217     35        126.2     151       150   115       4703057           286514         Enterobacter hormaechei_A (98.68%)   Enterobacter quasihormaechei (0.17%)   Enterobacter bugandensis (0.15%)
 sample03   1470217     35        126.2     151       150   115       4703057           286514         Enterobacter hormaechei_A (98.68%)   Enterobacter quasihormaechei (0.17%)   Enterobacter bugandensis (0.15%)
 ```
+
+***
 
 Notes:  
 * Samples with empty FASTQ read files will be removed from the analysis
