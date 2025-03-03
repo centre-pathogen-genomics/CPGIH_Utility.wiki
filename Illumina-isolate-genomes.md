@@ -79,7 +79,8 @@ seq_illumina_001_qc/
 2 directories, 22 files
 ```
 
-And you can look at the `summary.tsv` output using `csvtk pretty`
+And you can look at the `summary.tsv` output using `csvtk pretty`.  
+Note: the summary below is just an example I put together using the same input FASTQ files three times with different names, all the summary statistics will not be identical in real data.
 
 ```bash
 csvtk pretty -t seq_illumina_001_qc/summary.tsv 
