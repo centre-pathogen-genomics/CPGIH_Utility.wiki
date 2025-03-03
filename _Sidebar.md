@@ -1,3 +1,4 @@
+## Quick links
 - ### [[Home]]
 - ### [[General tips]]
 - ### [[Installation and Setup]]
