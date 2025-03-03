@@ -98,8 +98,7 @@ seq_illumina_001_qc/
 2 directories, 22 files
 ```
 
-Use `csvtk pretty` to view the `summary.tsv` output. 
-Note: the summary below is just an example I put together using the same input FASTQ files three times with different names, all the summary statistics will not be identical in real data.
+Use `csvtk pretty` to view the `summary.tsv` output.  
 
 ```bash
 csvtk pretty -t seq_illumina_001_qc/summary.tsv 
@@ -110,6 +109,7 @@ sample01   1470217     35        126.2     151       150   115       4703057    
 sample02   1470217     35        126.2     151       150   115       4703057           286514         Enterobacter hormaechei_A (98.68%)   Enterobacter quasihormaechei (0.17%)   Enterobacter bugandensis (0.15%)
 sample03   1470217     35        126.2     151       150   115       4703057           286514         Enterobacter hormaechei_A (98.68%)   Enterobacter quasihormaechei (0.17%)   Enterobacter bugandensis (0.15%)
 ```
+Note: this is just an example I put together using the same input FASTQ files three times with different names, all the summary statistics will not be identical in real data.
 
 ***
 
