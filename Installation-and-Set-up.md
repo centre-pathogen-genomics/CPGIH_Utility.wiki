@@ -1,0 +1,31 @@
+First you need to clone this repository to your local machine/server.  
+You can do this to any directory, but for the purposes of this documentation we will do it in a new directory called `Tools/` in your home directory (`~`).  
+
+```bash
+# create directory to store repository locally
+mkdir ~/Tools/
+
+# clone repository to newly created directory
+git clone https://github.com/centre-pathogen-genomics/CPGIH_Utility.git ~/Tools/CPGIH_Utility
+```
+
+If you are using the MDU servers is it easiest to just load my conda env - it should set all the paths correctly.  
+
+```bash
+conda activate /home/cwwalsh/miniconda3/envs/cpgih_utility
+```
+
+Alternatively you can make your own conda environment.  
+
+Following these steps should give you one that does everything - you will need to install your own databases for [Kraken2](https://benlangmead.github.io/aws-indexes/k2) and [emu](https://github.com/treangenlab/emu) (see below for instructions) or modify the scripts to use existing ones.  
+
+```bash
+# create a conda environment into which you will install the software
+conda create -n cpgih_utility -y
+
+# activate the conda environment
+conda activate cpgih_utility
+
+# install the required software 
+conda install -c bioconda kraken2 shovill seqkit csvtk flye emu -y
+```
