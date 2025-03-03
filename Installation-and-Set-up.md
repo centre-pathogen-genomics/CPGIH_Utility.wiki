@@ -17,7 +17,7 @@ conda activate /home/cwwalsh/miniconda3/envs/cpgih_utility
 
 Alternatively you can make your own conda environment.  
 
-Following these steps should give you one that does everything - you will need to install your own databases for [Kraken2](https://benlangmead.github.io/aws-indexes/k2) and [emu](https://github.com/treangenlab/emu) ([[Downloading and installing databases]]) or modify the scripts to use existing ones.  
+Following these steps should give you one that does everything - you will need to install your own databases for [Kraken2](https://benlangmead.github.io/aws-indexes/k2) and [emu](https://github.com/treangenlab/emu) (for a guide see [[Downloading and installing databases]]) or modify the scripts to use existing ones.  
 
 ```bash
 # create a conda environment into which you will install the software
