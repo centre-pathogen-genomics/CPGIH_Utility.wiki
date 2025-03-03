@@ -1,4 +1,6 @@
 - ### [[Home]]
+- ## [[General tips]]
+- ## [[Installation and Setup]]
 - ### Data Processing
     - ### [[ONT FASTQ backup]]
     - ### [[ONT FASTQ merge and rename]]
