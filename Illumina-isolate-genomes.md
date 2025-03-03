@@ -45,10 +45,37 @@ We then call the quality control script, providing the `names` file, the path to
 ~/Tools/CPGIH_Utility/Scripts/illumina_genomesqc.sh names /home/cpgih/seq_illumina_001/ seq_illumina_001_qc/
 ```
 
-A lot of information will be printed to the screen while this runs, but we should be left with an output directory called `seq_illumina_001_qc/` can we can inspect with the `ls` command  
+A lot of information will be printed to the screen while this runs, but we should be left with an output directory called `seq_illumina_001_qc/` can we can inspect with the `tree` command  
 
 ```
+tree seq_illumina_001_qc/
+seq_illumina_001_qc/
+├── assembly_stats.tsv
+├── KRAKEN
+│   ├── sample01_report_species.tsv
+│   ├── sample01_report_top10species.tsv
+│   ├── sample01_report.tsv
+│   ├── sample02_report_species.tsv
+│   ├── sample02_report_top10species.tsv
+│   ├── sample02_report.tsv
+│   ├── sample03_report_species.tsv
+│   ├── sample03_report_top10species.tsv
+│   ├── sample03_report.tsv
+│   └── top3species.tsv
+├── read_stats.tsv
+├── SPADES
+│   ├── sample01_assembly_graph_with_scaffolds.gfa
+│   ├── sample01_contigs.fa
+│   ├── sample01_spades.log
+│   ├── sample02_assembly_graph_with_scaffolds.gfa
+│   ├── sample02_contigs.fa
+│   ├── sample02_spades.log
+│   ├── sample03_assembly_graph_with_scaffolds.gfa
+│   ├── sample03_contigs.fa
+│   └── sample03_spades.log
+└── summary.tsv
 
+2 directories, 22 files
 ```
 
 Notes:  
