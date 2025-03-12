@@ -2,6 +2,7 @@
 - ### [[Home]]
 - ### [[General tips]]
 - ### [[Installation and Setup]]
+- ### [[Installing Conda]]
 - ### [[Downloading and installing databases]]
 - ### Data Processing
     - ### [[ONT FASTQ backup]]
