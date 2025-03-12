@@ -7,6 +7,8 @@ Here we are going to install Miniconda - a minimalist version of anaconda with d
 
 There will be different installation steps depending on the operating system you are using (Windows, macOS, Linux). Here, we assume you are using either a Linux machine/server or running Linux through WSL2. The [miniconda documentation](https://www.anaconda.com/docs/getting-started/miniconda/install#quickstart-install-instructions) will provide alternate instructions for the other operating systems.
 
+***
+
 ### Instructions
 #### Step 0: Make an install directory
 The best place to do this is usually your home directory
