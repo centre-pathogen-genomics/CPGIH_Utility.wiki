@@ -9,17 +9,17 @@ mkdir ~/kraken2_db
 ```
 Then download the database to this directory - this will take a while
 ```bash
-curl -o ~/kraken2_db/k2_standard_08gb_20241228.tar.gz https://genome-idx.s3.amazonaws.com/kraken/k2_standard_08gb_20241228.tar.gz
+curl -o ~/kraken2_db/kraken2_db.tar.gz https://genome-idx.s3.amazonaws.com/kraken/k2_standard_08gb_20241228.tar.gz
 ```
 
 Now extract the database
 ```bash
-tar -xzf ~/kraken2_db/k2_standard_08gb_20241228.tar.gz -C ~/kraken2_db 
+tar -xzf ~/kraken2_db/kraken2_db.tar.gz -C ~/kraken2_db 
 ```
 
 Remove the original download to save space
 ```bash
-rm ~/kraken2_db/k2_standard_08gb_20241228.tar.gz 
+rm ~/kraken2_db/kraken2_db.tar.gz 
 ```
 
 Inspect the database to make sure everything is set up correctly
