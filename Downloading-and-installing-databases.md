@@ -71,3 +71,5 @@ KRAKEN2_DEFAULT_DB = /Users/cwwalsh/kraken2_db
 ```
 
 This will now be set every time you load the conda environment so you will not need to repeat these steps. 
+
+:construction: add instructions for emu database :construction:
