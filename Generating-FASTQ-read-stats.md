@@ -54,21 +54,22 @@ sample10_S10_R1_001.fastq.gz   FASTQ    DNA    1470217    185509205   35        
 You can also using `cut` to only keep column you are interested in.  
 For example: you don't care about length or quality, just the number of reads, so you can keep only columns 1 and 4 like this:
 ```bash
-seqkit stats -baT seq_illumina_001/*_R1_001.fastq.gz | cut -f 1,4
+seqkit stats -baT seq_illumina_001/*_R1_001.fastq.gz | cut -f 1,4 | csvtk pretty -t
 ```
 to get this
 ```
-file	num_seqs
-sample01_S1_R1_001.fastq.gz	1470217
-sample02_S2_R1_001.fastq.gz	1470217
-sample03_S3_R1_001.fastq.gz	1470217
-sample04_S4_R1_001.fastq.gz	1470217
-sample05_S4_R1_001.fastq.gz	1470217
-sample06_S6_R1_001.fastq.gz	1470217
-sample07_S7_R1_001.fastq.gz	1470217
-sample08_S8_R1_001.fastq.gz	1470217
-sample09_S9_R1_001.fastq.gz	1470217
-sample10_S10_R1_001.fastq.gz	1470217
+file                           num_seqs
+----------------------------   --------
+sample01_S1_R1_001.fastq.gz    1470217
+sample02_S2_R1_001.fastq.gz    1470217
+sample03_S3_R1_001.fastq.gz    1470217
+sample04_S4_R1_001.fastq.gz    1470217
+sample05_S4_R1_001.fastq.gz    1470217
+sample06_S6_R1_001.fastq.gz    1470217
+sample07_S7_R1_001.fastq.gz    1470217
+sample08_S8_R1_001.fastq.gz    1470217
+sample09_S9_R1_001.fastq.gz    1470217
+sample10_S10_R1_001.fastq.gz   1470217
 ```
 
 ### ONT data 
