@@ -3,26 +3,26 @@ The scripts for quality control of genomic and metagenomic data use Kraken2 to i
 There are lot of Kraken2 databases to choose from [here](https://benlangmead.github.io/aws-indexes/k2) - generally those with a greater phylogenetic range (covering bacteria, archaea, fungi, protists etc.) will be larger and require more computing time and resources.  
 For the majority of users interested in identifying "non-weird" microbial isolates and profiling human microbiome data, the Standard-8 or PlusPF-8 will probably suffice.   
 
-First, make a new directory in your home directory to store the database
+#### Step 1: Make a new directory in your home directory to store the database
 ```bash
 mkdir ~/kraken2_db
 ```
-Then download the database to this directory - this will take a while
+#### Step 2: Download the database to this directory - this will take a while
 ```bash
 curl -o ~/kraken2_db/kraken2_db.tar.gz https://genome-idx.s3.amazonaws.com/kraken/k2_standard_08gb_20241228.tar.gz
 ```
 
-Now extract the database
+#### Step 3: Extract the database
 ```bash
 tar -xzf ~/kraken2_db/kraken2_db.tar.gz -C ~/kraken2_db 
 ```
 
-Remove the original download to save space
+#### Step 4: Remove the original download to save space
 ```bash
 rm ~/kraken2_db/kraken2_db.tar.gz 
 ```
 
-Inspect the database to make sure everything is set up correctly
+#### Step 5: Inspect the database to make sure everything is set up correctly
 ```bash
 kraken2-inspect --db ~/kraken2_db | head
 ```
@@ -41,7 +41,7 @@ You should get an output that looks something like this
  91.48	1279314785	2721882	D	2	    Bacteria
 ```
 
-The final thing you will need to do is tell conda where to find this database.  
+#### Step 6: Tell conda where to find the database.  
 You can do this by setting the KRAKEN_DEFAULT_DB variable.  
 Note that kraken2 doesn't like the '~' symbol in the path so we will fill that in using the HOME variable.  
 ```bash
@@ -53,13 +53,13 @@ You should then see a message like this
 To make your changes take effect please reactivate your environment
 ```
 
-So now we deactivate and reactivate the environment to make the changes
+#### Step 7: Deactivate and reactivate the environment to make the changes
 ```bash
 conda deactivate
 conda activate cpgih_utility
 ``` 
 
-And confirm the changes have taken effect
+#### Step 8: Confirm the changes have taken effect
 ```bash
 conda env config vars list
 ```
@@ -81,29 +81,32 @@ There are a few prebuilt ones to choose from [here](https://osf.io/56uf7/files/o
 
 More information on Emu can be found [here](https://github.com/treangenlab/emu?tab=readme-ov-file).  I have just copied the code for downloading and extracting the database.  
 
-First, we need to first install a python library to allow us to download the database from osfclient - make sure the cphih_utility conda environment is active for this.
+#### Step 1: Install osfclient.  
+This is a python library that allows us to download the database from `osfclient`.  
+Make sure the `cphih_utility` conda environment is active for this.
 
 ```bash
 pip install osfclient
 ```
 
-Then we will create a directory to store the database - like Kraken2 above, we will do this in the home (`~`) directory 
+#### Step 2: Create a directory to store the database.  
+Like with Kraken2 above, we will do this in the home (`~`) directory 
 ```bash
 mkdir ~/emu_db
 ```
 
-Then we will tell conda where to find this database using the EMU_DATABASE_DIR variable
+#### Step 3: Tell conda where to find this database using the EMU_DATABASE_DIR variable
 ```bash
 export EMU_DATABASE_DIR=$HOME/emu_db/
 ```
 
-Now we will navigate to this directory and download the database
+#### Step 4: Navigate to this directory and download the database
 ```bash
 cd ${EMU_DATABASE_DIR}
 osf -p 56uf7 fetch osfstorage/emu-prebuilt/emu.tar
 ```
 
-Finally, we will extract the archive and delete it to save space
+#### Step 5: Extract the archive and delete it to save space
 ```bash
 tar -xvf emu.tar
 rm emu.tar
