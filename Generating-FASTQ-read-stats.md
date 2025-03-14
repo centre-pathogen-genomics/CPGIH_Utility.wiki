@@ -14,7 +14,7 @@ This will print the output to the screen, you can redirect this to a file using 
 seqkit stats -baT RUNDIRECTORY/*_R1_001.fastq.gz -o seqkit_stats.tab
 ```
 
-Using the example from the [[﻿﻿Illumina isolate genomes]] page, we would do this
+Using the example from the [[Illumina isolate genomes]] page, we would do this
 ```bash
 seqkit stats -baT seq_illumina_001/*_R1_001.fastq.gz
 ```
