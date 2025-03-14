@@ -1,3 +1,4 @@
+🚧 add section of installing from USB once method is up and running  
 First you need to clone this repository to your local machine/server.  
 You can do this to any directory, but for the purposes of this documentation we will do it in a new directory called `Tools/` in your home directory (`~`).  
 
