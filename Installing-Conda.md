@@ -10,34 +10,34 @@ There will be different installation steps depending on the operating system you
 ***
 
 ### Instructions
-#### Step 0: Make an install directory
+#### Step 1: Make an install directory
 The best place to do this is usually your home directory
 ```bash
 cd ~
 mkdir ~/miniconda3/
 ```
 
-#### Step 1: Download the miniconda installer
+#### Step 2: Download the miniconda installer
 ```bash
 wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-aarch64.sh -O ~/miniconda3/miniconda.sh
 ```
 
-#### Step 2: Run the installer script
+#### Step 3: Run the installer script
 ```bash
 bash ~/miniconda3/miniconda.sh -b -u -p ~/miniconda3
 ```
 
-#### Step 3: Remove installer
+#### Step 4: Remove installer
 ```bash
 rm ~/miniconda3/miniconda.sh
 ```
 
-#### Step 4: Refresh your shell
+#### Step 5: Refresh your shell
 ```bash
 source ~/miniconda3/bin/activate
 ```
 
-#### Step 5: Initialise conda - this will modify your PATH so that it knows where to find `conda` commands and will make it so conda is activated every time you open the terminal
+#### Step 6: Initialise conda - this will modify your PATH so that it knows where to find `conda` commands and will make it so conda is activated every time you open the terminal
 ```bash
 conda init --all
 ``` 
