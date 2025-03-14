@@ -17,13 +17,13 @@ It will also generate a single `summary.tsv` file which describes, for each samp
 ***
 
 ### Instructions
-#### 0. Ensure you have the a Kraken2 database downloaded and the conda environment knows where to find it.  
+#### Step 1: Ensure you have the a Kraken2 database downloaded and the conda environment knows where to find it.  
 If needed, you can follow the instructions [here](https://github.com/centre-pathogen-genomics/CPGIH_Utility/wiki/Downloading-and-installing-databases#kraken2).  
 
-#### 1. Prepare input files
+#### Step 2: Prepare input files
 Ensure you have input FASTQ files in a single directory 
 
-#### 2. Create a names file
+#### Step 3: Create a names file
 This is a file containing a list of sample names you want to process, one per line
 ```
 sample01
@@ -31,7 +31,7 @@ sample02
 sample03
 ```
 
-#### 3. Run the script
+#### Step 4: Run the script
 Execute the script with the following command
 ```bash
 ~/Tools/CPGIH_Utility/Scripts/illumina_genomesqc.sh names /path/to/input_directory/ /path/to/output_directory/
@@ -68,7 +68,6 @@ mac2unix names # if you are using a Mac
 ```
 
 #### Run the script
-
 ```bash
 ~/Tools/CPGIH_Utility/Scripts/illumina_genomesqc.sh names seq_illumina_001/ seq_illumina_001_qc/
 ```
@@ -109,7 +108,6 @@ seq_illumina_001_qc/
 ```
 
 Use `csvtk pretty` to view the `summary.tsv` output.  
-
 ```bash
 csvtk pretty -t seq_illumina_001_qc/summary.tsv 
 
