@@ -8,6 +8,7 @@
     - ### [[ONT FASTQ backup]]
     - ### [[ONT FASTQ merge and rename]]
     - ### [[Tidy public HTML directory]]
+    - ### [[Generating FASTQ read stats]]
 - ### Quality control and preliminary analysis
     - ### [[Illumina isolate genomes]]
     - ### [[ONT isolate genomes]]
