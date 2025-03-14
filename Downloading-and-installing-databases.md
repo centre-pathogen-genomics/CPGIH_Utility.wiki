@@ -70,6 +70,47 @@ You should get an output that looks something like this
 KRAKEN2_DEFAULT_DB = /Users/cwwalsh/kraken2_db
 ```
 
-This will now be set every time you load the conda environment so you will not need to repeat these steps. 
+This will now be set every time you load the conda environment so you will not need to repeat these steps.  
 
-:construction: add instructions for emu database :construction:
+
+***
+
+### Emu
+The scripts for microbiome profiling from ONT V1-V9 16S data uses Emu. For this you will need to install the database.  
+There are a few prebuilt ones to choose from [here](https://osf.io/56uf7/files/osfstorage) - we will just use the default.  
+
+More information on Emu can be found [here](https://github.com/treangenlab/emu?tab=readme-ov-file).  I have just copied the code for downloading and extracting the database.  
+
+First, we need to first install a python library to allow us to download the database from osfclient - make sure the cphih_utility conda environment is active for this.
+
+```bash
+pip install osfclient
+```
+
+Then we will create a directory to store the database - like Kraken2 above, we will do this in the home (`~`) directory 
+```bash
+mkdir ~/emu_db
+```
+
+Then we will tell conda where to find this database using the EMU_DATABASE_DIR variable
+```bash
+export EMU_DATABASE_DIR=$HOME/emu_db/
+```
+
+Now we will navigate to this directory and download the database
+```bash
+cd ${EMU_DATABASE_DIR}
+osf -p 56uf7 fetch osfstorage/emu-prebuilt/emu.tar
+```
+
+Finally, we will extract the archive and delete it to save space
+```bash
+tar -xvf emu.tar
+rm emu.tar
+```
+
+The database directory should now contain two files:
+- `species_taxid.fasta` is a multiFASTA file containing reference 16S sequencing an information about what species they represent
+- `taxonomy.tsv` is a TSV file containing the taxonomic lineage of each species in the database
+
+You can inspect either using the `less` command if you want to see what is going on under the hood.
