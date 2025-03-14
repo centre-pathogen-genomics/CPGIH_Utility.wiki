@@ -72,6 +72,8 @@ sample09_S9_R1_001.fastq.gz    1470217
 sample10_S10_R1_001.fastq.gz   1470217
 ```
 
+***
+
 ### ONT data 
 For ONT data we just direct it to all the FASTQ files since there is only one per sample ([assuming you have combined them](https://github.com/centre-pathogen-genomics/CPGIH_Utility/wiki/ONT-FASTQ-merge-and-rename)).  
 
