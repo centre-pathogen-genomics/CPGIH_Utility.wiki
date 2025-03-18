@@ -8,11 +8,13 @@ It outputs a directory with sub-directories containing outputs from Kraken2 (tax
 
 It will also generate a single `summary.tsv` file which describes, for each sample: 
 - the number of input FASTQ read pairs
+- the sum of their lengths
 - the distribution of input FASTQ read lengths (min, average, max, N50) 
 - the number of [contigs](https://en.wikipedia.org/wiki/Contig) in the final assembly
 - total assembly length
 - assembly [N50](https://en.wikipedia.org/wiki/N50,_L50,_and_related_statistics#N50)
 - top 3 most abundant species as detected by Kraken2  
+- the mean genome coverage calculated as (sum of read lengths / assembled genome length)
 
 ***
 
