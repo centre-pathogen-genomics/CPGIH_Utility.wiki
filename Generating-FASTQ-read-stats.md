@@ -2,14 +2,15 @@ For quality control purposes is it often useful to look at the summary statistic
 It will generate a table describing every FASTQ file specified - for a full description of the output you can check the documentation [here](https://bioinf.shenwei.me/seqkit/usage/#stats).  
 
 ### Illumina data 
-I tend to only look at the forward reads for paired-end Illumina data. The number of reads will be the same in the reverse reads so I just use the `num_seqs` column to represent the "number of read pairs".  the length statistics aren't as importnt here as they are for ONT data but we will generate them anyway.  
+I tend to only look at the forward reads for paired-end Illumina data. The number of reads will be the same in the reverse reads so I just use the `num_seqs` column to represent the "number of read pairs".  
+Read length statistics aren't as important here as they are for ONT data but we will generate them anyway.  
 
 The general format of the command is:
 ```bash
 seqkit stats -baT RUNDIRECTORY/*_R1_001.fastq.gz 
 ```
 
-This will print the output to the screen, you can redirect this to a file using the `-o` flag
+This will print the output to the screen, you can redirect this to a file using the `-o` flag.
 ```bash
 seqkit stats -baT RUNDIRECTORY/*_R1_001.fastq.gz -o seqkit_stats.tab
 ```
@@ -51,7 +52,7 @@ sample08_S8_R1_001.fastq.gz    FASTQ    DNA    1470217    185509205   35        
 sample09_S9_R1_001.fastq.gz    FASTQ    DNA    1470217    185509205   35        126.2     151       104.0   150.0   151.0   0         150   94.24    88.00
 sample10_S10_R1_001.fastq.gz   FASTQ    DNA    1470217    185509205   35        126.2     151       104.0   150.0   151.0   0         150   94.24    88.00
 ```
-You can also using `cut` to only keep column you are interested in.  
+You can also use `cut` to only keep columns you are interested in.  
 For example: you don't care about length or quality, just the number of reads, so you can keep only columns 1 and 4 like this:
 ```bash
 seqkit stats -baT seq_illumina_001/*_R1_001.fastq.gz | cut -f 1,4 | csvtk pretty -t
