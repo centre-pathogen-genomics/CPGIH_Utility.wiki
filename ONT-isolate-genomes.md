@@ -68,9 +68,145 @@ mac2unix names # if you are using a Mac
 A lot of information will be printed to the screen while this runs, but we should be left with an output directory called `seq_ont_001_qc/`.  
 We can inspect this with the `tree` command  
 ```
-tree seq_ont_001_qc/
+tree /home/cwwalsh/seq_ont_001_qc/
+/home/cwwalsh/seq_ont_001_qc/
+├── assembly_stats.tsv
+├── FLYE
+│   ├── sample01
+│   │   ├── 00-assembly
+│   │   │   ├── draft_assembly.fasta
+│   │   │   └── draft_assembly.fasta.fai
+│   │   ├── 10-consensus
+│   │   │   ├── consensus.fasta
+│   │   │   ├── minimap.bam.bai
+│   │   │   └── minimap.stderr
+│   │   ├── 20-repeat
+│   │   │   ├── graph_after_rr.gv
+│   │   │   ├── graph_before_rr.fasta
+│   │   │   ├── graph_before_rr.gfa
+│   │   │   ├── graph_before_rr.gv
+│   │   │   ├── read_alignment_dump
+│   │   │   ├── repeat_graph_dump
+│   │   │   └── repeat_graph_edges.fasta
+│   │   ├── 30-contigger
+│   │   │   ├── contigs.fasta
+│   │   │   ├── contigs.fasta.fai
+│   │   │   ├── contigs_stats.txt
+│   │   │   ├── graph_final.fasta
+│   │   │   ├── graph_final.gfa
+│   │   │   ├── graph_final.gv
+│   │   │   └── scaffolds_links.txt
+│   │   ├── 40-polishing
+│   │   │   ├── base_coverage.bed.gz
+│   │   │   ├── contigs_stats.txt
+│   │   │   ├── edges_aln.bam.bai
+│   │   │   ├── filtered_contigs.fasta
+│   │   │   ├── filtered_contigs.fasta.fai
+│   │   │   ├── filtered_stats.txt
+│   │   │   ├── minimap_1.bam.bai
+│   │   │   ├── minimap.stderr
+│   │   │   └── polished_edges.gfa
+│   │   ├── assembly_graph.gfa
+│   │   ├── assembly_graph.gv
+│   │   ├── assembly_info.txt
+│   │   ├── flye.log
+│   │   └── params.json
+│   ├── sample01_assembly.fasta
+│   ├── sample02
+│   │   ├── 00-assembly
+│   │   │   ├── draft_assembly.fasta
+│   │   │   └── draft_assembly.fasta.fai
+│   │   ├── 10-consensus
+│   │   │   ├── consensus.fasta
+│   │   │   ├── minimap.bam.bai
+│   │   │   └── minimap.stderr
+│   │   ├── 20-repeat
+│   │   │   ├── graph_after_rr.gv
+│   │   │   ├── graph_before_rr.fasta
+│   │   │   ├── graph_before_rr.gfa
+│   │   │   ├── graph_before_rr.gv
+│   │   │   ├── read_alignment_dump
+│   │   │   ├── repeat_graph_dump
+│   │   │   └── repeat_graph_edges.fasta
+│   │   ├── 30-contigger
+│   │   │   ├── contigs.fasta
+│   │   │   ├── contigs.fasta.fai
+│   │   │   ├── contigs_stats.txt
+│   │   │   ├── graph_final.fasta
+│   │   │   ├── graph_final.gfa
+│   │   │   ├── graph_final.gv
+│   │   │   └── scaffolds_links.txt
+│   │   ├── 40-polishing
+│   │   │   ├── base_coverage.bed.gz
+│   │   │   ├── contigs_stats.txt
+│   │   │   ├── edges_aln.bam.bai
+│   │   │   ├── filtered_contigs.fasta
+│   │   │   ├── filtered_contigs.fasta.fai
+│   │   │   ├── filtered_stats.txt
+│   │   │   ├── minimap_1.bam.bai
+│   │   │   ├── minimap.stderr
+│   │   │   └── polished_edges.gfa
+│   │   ├── assembly_graph.gfa
+│   │   ├── assembly_graph.gv
+│   │   ├── assembly_info.txt
+│   │   ├── flye.log
+│   │   └── params.json
+│   ├── sample02_assembly.fasta
+│   ├── sample03
+│   │   ├── 00-assembly
+│   │   │   ├── draft_assembly.fasta
+│   │   │   └── draft_assembly.fasta.fai
+│   │   ├── 10-consensus
+│   │   │   ├── consensus.fasta
+│   │   │   ├── minimap.bam.bai
+│   │   │   └── minimap.stderr
+│   │   ├── 20-repeat
+│   │   │   ├── graph_after_rr.gv
+│   │   │   ├── graph_before_rr.fasta
+│   │   │   ├── graph_before_rr.gfa
+│   │   │   ├── graph_before_rr.gv
+│   │   │   ├── read_alignment_dump
+│   │   │   ├── repeat_graph_dump
+│   │   │   └── repeat_graph_edges.fasta
+│   │   ├── 30-contigger
+│   │   │   ├── contigs.fasta
+│   │   │   ├── contigs.fasta.fai
+│   │   │   ├── contigs_stats.txt
+│   │   │   ├── graph_final.fasta
+│   │   │   ├── graph_final.gfa
+│   │   │   ├── graph_final.gv
+│   │   │   └── scaffolds_links.txt
+│   │   ├── 40-polishing
+│   │   │   ├── base_coverage.bed.gz
+│   │   │   ├── contigs_stats.txt
+│   │   │   ├── edges_aln.bam.bai
+│   │   │   ├── filtered_contigs.fasta
+│   │   │   ├── filtered_contigs.fasta.fai
+│   │   │   ├── filtered_stats.txt
+│   │   │   ├── minimap_1.bam.bai
+│   │   │   ├── minimap.stderr
+│   │   │   └── polished_edges.gfa
+│   │   ├── assembly_graph.gfa
+│   │   ├── assembly_graph.gv
+│   │   ├── assembly_info.txt
+│   │   ├── flye.log
+│   │   └── params.json
+│   └── sample03_assembly.fasta
+├── KRAKEN
+│   ├── sample01_report_species.tsv
+│   ├── sample01_report_top10species.tsv
+│   ├── sample01_report.tsv
+│   ├── sample02_report_species.tsv
+│   ├── sample02_report_top10species.tsv
+│   ├── sample02_report.tsv
+│   ├── sample03_report_species.tsv
+│   ├── sample03_report_top10species.tsv
+│   ├── sample03_report.tsv
+│   └── top3species.tsv
+├── read_stats.tsv
+└── summary.tsv
 
-
+20 directories, 115 files
 ```
 
 Use `csvtk pretty` to view the `summary.tsv` output.  
