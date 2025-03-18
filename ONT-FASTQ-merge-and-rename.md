@@ -1,4 +1,9 @@
-The `ont_combine_fastq.sh` script will run some processing steps on the FASTQ files outputted by an ONT sequencer. The default data structure for FASTQ files outputted by ONT machines is a directory (eg. `fastq_pass`) containing a subdirectory for each sample named by the barcode detected (eg. `fastq_pass/barcode01/`). These subdirectories can contain a single `fastq.gz` file or multiple files.  
+The `ont_combine_fastq.sh` script will run some processing steps on the FASTQ files outputted by an ONT sequencer.  
+
+The default data structure for FASTQ files outputted by ONT machines is a run directory (eg. `seq_ont_001/`) containing a subdirectory for the FASTQ files (eg. `seq_ont_001/fastq_pass/`) which then contains a subdirectory for each sample named by the barcode detected (eg. `seq_ont_001/fastq_pass/barcode01/`).   
+
+These subdirectories can contain a single `fastq.gz` file or multiple files.  
+
 This script will detect if there are multiple files per sample and combine them to a single file per sample, renaming that file based on information provided.  
 
 Four positional arguments are required:
@@ -8,9 +13,9 @@ Four positional arguments are required:
 4. The output format desired - this can take one of two values:  
     * `file` - the output directory will contain a single `fastq.gz` file for each sample
     * `subdir` - the output directory will contain a subdirectory for each sample, each containing a single `fastq.gz` file
-    * if unspecified, or an invalid foramt is specified, it will default to `file`
+    * if unspecified, or an invalid format is specified, it will default to `file`
 
 Example:
 ```bash
-sh ~/Tools/CPGIH_Utility/Scripts/ont_combine_fastq.sh inputdirectory outputdirectory renaming.tsv file
+~/Tools/CPGIH_Utility/Scripts/ont_combine_fastq.sh seq_ont_001/fastq_pass/ seq_ont_001/fastq_pass_merged/ renaming.tsv file
 ```
