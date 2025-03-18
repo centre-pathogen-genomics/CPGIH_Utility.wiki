@@ -19,8 +19,9 @@ mkdir ~/miniconda3/
 
 #### Step 2: Download the miniconda installer
 ```bash
-wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-aarch64.sh -O ~/miniconda3/miniconda.sh
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O ~/miniconda3/miniconda.sh
 ```
+Note: this command will probably work if you're using WSL on a new Windows PC (or an older Mac with an intel CPU) - if you are using another operating system then consult the miniconda documentation linked above and look for the most appropriate conda installer [here](https://repo.anaconda.com/miniconda/).
 
 #### Step 3: Run the installer script
 ```bash
