@@ -1,3 +1,5 @@
+🚧 add example of renaming.tsv file
+
 The `ont_combine_fastq.sh` script will run some processing steps on the FASTQ files outputted by an ONT sequencer.  
 
 The default data structure for FASTQ files outputted by ONT machines is a run directory (eg. `seq_ont_001/`) containing a subdirectory for the FASTQ files (eg. `seq_ont_001/fastq_pass/`) which then contains a subdirectory for each sample named by the barcode detected (eg. `seq_ont_001/fastq_pass/barcode01/`).   
