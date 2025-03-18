@@ -1,4 +1,4 @@
-🚧 add example of renaming.tsv file
+🚧 add example of renaming.tsv file and input directory structure.
 
 The `ont_combine_fastq.sh` script will run some processing steps on the FASTQ files outputted by an ONT sequencer.  
 
