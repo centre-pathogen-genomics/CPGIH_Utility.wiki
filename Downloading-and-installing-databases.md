@@ -1,7 +1,10 @@
 ### KRAKEN2
 The scripts for quality control of genomic and metagenomic data use Kraken2 to identify the microbial species present. For this you will need to install suitable databases.  
 There are lot of Kraken2 databases to choose from [here](https://benlangmead.github.io/aws-indexes/k2) - generally those with a greater phylogenetic range (covering bacteria, archaea, fungi, protists etc.) will be larger and require more computing time and resources.  
-For the majority of users interested in identifying "non-weird" microbial isolates and profiling human microbiome data, the Standard-8 or PlusPF-8 will probably suffice.   
+For the majority of users interested in identifying "non-weird" microbial isolates and profiling human microbiome data, the Standard-16 or PlusPF-16 will probably suffice.  
+
+If you are running this on a computer with less than 16Gb of RAM then you will need to use a smaller database (eg. Standard-8).  
+Note, the one we are installing here does not include sequences from protozoa or fungi - if you are interested in those then the PlusPF-16 might be better.     
 
 #### Step 1: Make a new directory in your home directory to store the database
 ```bash
@@ -9,7 +12,7 @@ mkdir ~/kraken2_db
 ```
 #### Step 2: Download the database to this directory - this will take a while
 ```bash
-curl -o ~/kraken2_db/kraken2_db.tar.gz https://genome-idx.s3.amazonaws.com/kraken/k2_standard_08gb_20241228.tar.gz
+curl -o ~/kraken2_db/kraken2_db.tar.gz https://genome-idx.s3.amazonaws.com/kraken/k2_standard_16gb_20241228.tar.gz
 ```
 
 #### Step 3: Extract the database
