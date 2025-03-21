@@ -1,6 +1,12 @@
 🚧 add section on installing from USB once method is up and running  
 
-First you need to clone this repository to your local machine/server.  
+If you are using a Windows computer, you must install WSL to use these commands. This can be done in Powershell
+FOR WINDOWS COMPUTERS ONLY:
+```wsl --install
+wsl.exe -d Ubuntu
+```
+
+Then for all computers, first you need to clone this repository to your local machine/server.  
 You can do this to any directory, but for the purposes of this documentation we will do it in a new directory called `Tools/` in your home directory (`~`).  
 
 ```bash
