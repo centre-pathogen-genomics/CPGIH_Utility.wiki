@@ -2,7 +2,8 @@
 
 If you are using a Windows computer, you must install WSL to use these commands. This can be done in Powershell
 FOR WINDOWS COMPUTERS ONLY:
-```wsl --install
+```
+wsl --install
 wsl.exe -d Ubuntu
 ```
 
