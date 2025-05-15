@@ -7,8 +7,9 @@ wsl --install
 wsl.exe -d Ubuntu
 ```
 
-Then for all computers, first you need to clone this repository to your local machine/server.  
-You can do this to any directory, but for the purposes of this documentation we will do it in a new directory called `Tools/` in your home directory (`~`).  
+FOR ALL COMPUTERS:
+Then for all computers, the first thing you need to do is copy this repository to your local machine/server (put the codes on your computer).  
+You can do this to any directory/folder, but for the purposes of this documentation we will do it in a new directory called `Tools/` in your home directory (`~`).  
 
 ```bash
 # create directory to store repository locally
