@@ -19,7 +19,7 @@ Four positional arguments are required:
 
 
 
-Running the script:
+### Running the script:
 
 First, you must make a 'renaming file', which the code will use to match the barcode to the sample name. To do this, I made a folder on my desktop called 'share_file_templates', in which I put my renaming file, 'renaming.tsv'.
 
