@@ -18,7 +18,9 @@ Four positional arguments are required:
     * if unspecified, or an invalid format is specified, it will default to `file`
 
 
+
 Running the script:
+
 First, you must make a 'renaming file', which the code will use to match the barcode to the sample name. To do this, I made a folder on my desktop called 'share_file_templates', in which I put my renaming file, 'renaming.tsv'.
 
 The format for the 'renaming.tsv' file is 'barcode##	samplename' with the gap in between the two arguments being a TAB
