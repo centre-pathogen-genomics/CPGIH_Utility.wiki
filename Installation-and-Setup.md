@@ -3,6 +3,7 @@
 If you are using a Windows computer, you must install WSL to use these commands. This can be done in Powershell
 FOR WINDOWS COMPUTERS ONLY:
 ```
+# install wsl so that you can use the same commands as mac/linux machines
 wsl --install
 wsl.exe -d Ubuntu
 ```
