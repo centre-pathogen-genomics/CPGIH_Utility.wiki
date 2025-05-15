@@ -8,8 +8,9 @@ Home Directory = Base folder on the computer
 
 How to use the script boxes:
 ```
-#This '#' at the start of the line means it's a 'note' - just some information for you on what you're doing
-#if there is no '#' at the start of a line, this is a piece of code that you can copy and paste directly into the command line and run by pressing 'Enter'
+# This '#' at the start of the line means it's a 'note' - some information for you
+# If there is no '#' at the start of a line, this is a piece of code 
+# You can copy and paste code lines directly into the command line and run by pressing 'Enter'
 
 echo copy and paste me to run
 ```
