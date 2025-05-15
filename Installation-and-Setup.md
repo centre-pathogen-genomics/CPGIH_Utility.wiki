@@ -1,4 +1,5 @@
-🚧 add section on installing from USB once method is up and running  
+🚧 add section on installing from USB once method is up and running
+🚧 change my comments to grey so it's not confusing but idk how???
 
 If you are using a Windows computer, you must install WSL to use these commands. This can be done in Powershell
 FOR WINDOWS COMPUTERS ONLY:
@@ -13,12 +14,14 @@ Then for all computers, the first thing you need to do is copy this repository t
 You can do this to any directory/folder, but for the purposes of this documentation we will do it in a new directory called `Tools/` in your home directory (`~`).  
 
 ```bash
-# create directory to store repository locally
+# create directory/folder to store repository locally
 mkdir ~/Tools/
 
 # clone repository to newly created directory
 git clone https://github.com/centre-pathogen-genomics/CPGIH_Utility.git ~/Tools/CPGIH_Utility
 ```
+
+You now have the files needed to run this code downloaded onto your computer - make sure you know where it is downloaded to! We will assume that it is in this folder for the rest of the code, however if it is somewhere else, you will have to change the code to direct it to where your repository is located.
 
 If you are using the CPG servers is it easiest to just load my conda env - it should set all the paths correctly.  
 
@@ -29,6 +32,7 @@ conda activate /home/cwwalsh/miniconda3/envs/cpgih_utility
 Alternatively you can make your own conda environment.  
 
 See this page for more information on [[Installing Conda]]
+Once Conda is installed, you can come back here and create a conda environment as below.
 
 Following these steps should give you one that does everything - you will need to install your own databases for [Kraken2](https://benlangmead.github.io/aws-indexes/k2) and [emu](https://github.com/treangenlab/emu) (for a guide see [[Downloading and installing databases]]) or modify the scripts to use existing ones.  
 
