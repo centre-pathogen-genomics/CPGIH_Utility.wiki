@@ -12,6 +12,8 @@ It will also generate a single `summary.tsv` file which describes, for each samp
 - top 3 most abundant species as detected by Kraken2  
 - the mean genome coverage calculated as (sum of read lengths / assembled genome length)
 
+:construction:Simple Instructions for non-bioinformaticians:construction:
+
 ### Instructions
 #### Step 1: Ensure you have the a Kraken2 database downloaded and the conda environment knows where to find it.  
 If needed, you can follow the instructions [here](https://github.com/centre-pathogen-genomics/CPGIH_Utility/wiki/Downloading-and-installing-databases#kraken2).  
