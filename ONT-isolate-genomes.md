@@ -28,6 +28,7 @@ sample02
 sample03
 ```
 
+
 #### Step 4: Run the script
 Execute the script with the following command
 ```bash
