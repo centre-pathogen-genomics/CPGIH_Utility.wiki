@@ -7,7 +7,7 @@ Directory = Folder
 Home Directory = Base folder on the computer 
 
 How to use the script boxes:
-```
+```bash
 # This '#' at the start of the line means it's a 'note' - some information for you
 # If there is no '#' at the start of a line, this is a piece of code 
 # You can copy and paste code lines directly into the command line and run by pressing 'Enter'
