@@ -17,7 +17,8 @@ It will also generate a single `summary.tsv` file which describes, for each samp
 If needed, you can follow the instructions [here](https://github.com/centre-pathogen-genomics/CPGIH_Utility/wiki/Downloading-and-installing-databases#kraken2).  
 
 #### Step 2: Prepare input files
-Ensure you have input FASTQ files in a single directory 
+Ensure you have input FASTQ files in a single directory, concatenated (if needed), and named appropriately.
+If needed, you can use a script to concatenate and rename your output fastq file, by following the instructions [here](https://github.com/centre-pathogen-genomics/CPGIH_Utility/wiki/ONT-FASTQ-merge-and-rename).
 
 #### Step 3: Create a names file
 This is a file containing a list of sample names you want to process, one per line
