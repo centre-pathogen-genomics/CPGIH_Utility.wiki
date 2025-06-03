@@ -24,7 +24,7 @@ First, you must make a 'renaming file', which the code will use to match the bar
 
 The format for the 'renaming.tsv' file is 'barcode##	samplename' with the gap in between the two arguments being a TAB
 Example:
-```
+```bash
 barcode01	sample1_time1
 barcode02	sample1_time2
 barcode03	sample2_time1
@@ -36,7 +36,7 @@ This will combine any and all FASTQ files tagged as barcode01, and then rename t
 
 Again, make sure that the gap in between the barcode and the file name is a TAB not a space - using excel to copy and paste in your data can result in strange formatting. I copy and paste my information from Slack to remove that formatting, however you can also use some code to make sure that there is no extra formatting
 
-```
+```bash
 # change the format of the names file to be accepted by the code
 dos2unix /Users/YOURNAME/Desktop/share_file_templates/renaming.tsv
 ```
@@ -47,7 +47,7 @@ Next, you want to find the location of your fastq_pass folder. Open the folder i
 
 Right click on the fastq_pass folder in the finder window and select 'New Terminal at Folder' (Mac)/'Open in Terminal (Windows)
 You can now output the exact location of that folder by using the following code
-```
+```bash
 pwd
 ```
 Copy that output as that will be the second argument of the code. You can also use this to find the absolute location of your renaming.tsv file if you are unsure.
