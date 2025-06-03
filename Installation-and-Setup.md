@@ -46,3 +46,12 @@ conda activate cpgih_utility
 # install the required software 
 conda install -c bioconda -c conda-forge kraken2 shovill seqkit csvtk flye emu python=3.12.3 -y
 ```
+
+A potential sticking point when running the script for QC of ONT and Illumina isolates data is generating the kraken2 top3 species report.  
+This uses GNU awk (`gawk`) which is not standard on some flavours of Linux. If your OS does not have this available then you can install it using 
+
+```bash
+sudo apt install gawk
+```
+
+I think it can also be installed through conda (`conda install gawk`) but I have not tried it 
