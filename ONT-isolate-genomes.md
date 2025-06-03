@@ -37,7 +37,7 @@ Execute the script with the following command
 ### Example:
 
 You have performed ONT whole genome sequencing on 5 bacterial isolates, you have [merged and renamed the FASTQ files](https://github.com/centre-pathogen-genomics/CPGIH_Utility/wiki/ONT-FASTQ-merge-and-rename) and they are stored in a run directory called `seq_ont_001`.  
-Note: Unless you have moved them, ONT reads will normally be in a subdirectory called `fastq_pass` within the run directory. 
+Note: Unless you have moved them, ONT reads will normally be in a subdirectory called `fastq_pass_merged` within the run directory. 
 
 You want to run the script on three of these samples for quality control.  
 
