@@ -1,5 +1,4 @@
 🚧 add section on installing from USB once method is up and running
-🚧 change my comments to grey so it's not confusing but idk how???
 
 If you are using a Windows computer, you must install WSL to use these commands. This can be done in Powershell
 FOR WINDOWS COMPUTERS ONLY:
