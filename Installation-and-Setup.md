@@ -44,5 +44,5 @@ conda create -n cpgih_utility -y
 conda activate cpgih_utility
 
 # install the required software 
-conda install -c bioconda kraken2 shovill seqkit csvtk flye emu -y
+conda install -c bioconda -c conda-forge kraken2 shovill seqkit csvtk flye emu python=3.12.3 -y
 ```
