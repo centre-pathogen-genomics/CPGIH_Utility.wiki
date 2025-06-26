@@ -5,7 +5,7 @@ Three positional arguments are required:
 2. The directory where those FASTQ files are stored
 3. The output directory you want to create  
 
-If you want to change the length filtering cutoffs you can open the script in your text editor of choice and modify the `MINLEN` and `MAXLEN` variables at the top of the script. The defaults of these are set to 1400 and 1700 respectively based on the expected elgnth distribution of the prokaryotic 16S gene.  
+If you want to change the length filtering cutoffs you can open the script in your text editor of choice and modify the `MINLEN` and `MAXLEN` variables at the top of the script. The defaults of these are set to 1400 and 1700 respectively based on the expected length distribution of the prokaryotic 16S gene.  
 
 Example:
 ```bash
