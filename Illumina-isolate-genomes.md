@@ -114,7 +114,7 @@ Use `csvtk pretty` to view the `summary.tsv` output.
 ***
 
 Notes:  
-* Samples with empty FASTQ read files will be removed from the analysis
+* Samples with empty FASTQ read files will be removed from the analysis and reported in the emptysamples.info file
 * The script will return and error and quit if any of these conditions are met:
     * names file does not exist
     * input directory does not exist
