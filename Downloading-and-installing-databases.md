@@ -15,6 +15,8 @@ mkdir ~/kraken2_db
 curl -o ~/kraken2_db/kraken2_db.tar.gz https://genome-idx.s3.amazonaws.com/kraken/k2_standard_16gb_20241228.tar.gz
 ```
 
+If you are using a pre-loaded external hard drive, you can copy the file kraken2_db.tar.gz into this location instead. If your computer does not have enough RAM to run the 16GB database (as it must hold the database in memory to run it), you can use the 8GB version. To do so, download it/move it from the hard drive, put it in this location, and name it kraken2_db.tar.gz
+
 #### Step 3: Extract the database
 ```bash
 tar -xzf ~/kraken2_db/kraken2_db.tar.gz -C ~/kraken2_db 
@@ -108,6 +110,8 @@ export EMU_DATABASE_DIR=$HOME/emu_db/
 cd ${EMU_DATABASE_DIR}
 osf -p 56uf7 fetch osfstorage/emu-prebuilt/emu.tar
 ```
+
+If using a pre-loaded external hard drive, you can copy emu.tar from the hard drive to this same location.
 
 #### Step 5: Extract the archive and delete it to save space
 ```bash
