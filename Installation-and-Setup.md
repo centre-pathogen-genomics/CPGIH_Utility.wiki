@@ -19,6 +19,7 @@ mkdir ~/Tools/
 # clone repository to newly created directory
 git clone https://github.com/centre-pathogen-genomics/CPGIH_Utility.git ~/Tools/CPGIH_Utility
 ```
+If trying to install from a pre-loaded USB, you can copy the CPGIH_Utility directory from the hard drive into the Tools directory you just created.
 
 You now have the files needed to run this code downloaded onto your computer - make sure you know where it is downloaded to! We will assume that it is in this folder for the rest of the code, however if it is somewhere else, you will have to change the code to direct it to where your repository is located.
 
