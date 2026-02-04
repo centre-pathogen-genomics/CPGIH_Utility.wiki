@@ -23,6 +23,8 @@ curl https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -o ~/
 ```
 Note: this command will probably work if you're using WSL on a new Windows PC (or an older Mac with an intel CPU) - if you are using another operating system then consult the miniconda documentation linked above and look for the most appropriate conda installer [here](https://repo.anaconda.com/miniconda/).
 
+If you are trying to do this from a pre-loaded external hard drive, you can copy miniconda.sh into this folder from the hard drive into ~/miniconda3/
+
 #### Step 3: Run the installer script
 ```bash
 bash ~/miniconda3/miniconda.sh -b -u -p ~/miniconda3
