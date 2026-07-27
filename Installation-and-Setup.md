@@ -42,7 +42,7 @@ conda create -n cpgih_utility -y
 conda activate cpgih_utility
 
 # install the required software 
-conda install -c bioconda -c conda-forge kraken2 shovill seqkit csvtk flye emu python=3.12.3 -y
+conda install -c bioconda -c conda-forge kraken2 shovill seqkit csvtk flye emu rasusa lrge python=3.12.3 -y
 ```
 
 A potential sticking point when running the script for QC of ONT and Illumina isolates data is generating the kraken2 top3 species report.  
