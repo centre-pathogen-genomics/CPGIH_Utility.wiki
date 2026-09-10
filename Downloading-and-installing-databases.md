@@ -80,6 +80,19 @@ This will now be set every time you load the conda environment so you will not n
 
 ***
 
+### Plassembler
+
+This is used by the ont_genomesqc script to improve the assembly of plasmids. The database can be easily installed like so:
+
+```bash
+plassembler download -d $CONDA_PREFIX/plassembler_db -f
+```
+
+This will download the db into your conda environment directory, which is in your PATH, meaning the qc script will be able to find it.
+
+
+***
+
 ### Emu
 The scripts for microbiome profiling from ONT V1-V9 16S data uses Emu. For this you will need to install the database.  
 There are a few prebuilt ones to choose from [here](https://osf.io/56uf7/files/osfstorage) - we will just use the default.  
