@@ -43,6 +43,9 @@ conda activate cpgih_utility
 
 # install the required software 
 conda install -c bioconda -c conda-forge kraken2 shovill seqkit csvtk flye emu rasusa lrge python=3.12.3 -y autocycler metamdbg miniasm minimap2 minipolish myloasm plassembler racon raven
+
+# download autocycler_and_flye.py script 
+wget https://raw.githubusercontent.com/rrwick/Autocycler/refs/heads/main/pipelines/Fast_Autocycler_with_Flye_fallback_by_Ryan_Wick/autocycler_and_flye.py -O $CONDA_PREFIX/bin/autocycler_and_flye.py
 ```
 
 A potential sticking point when running the script for QC of ONT and Illumina isolates data is generating the kraken2 top3 species report.  
