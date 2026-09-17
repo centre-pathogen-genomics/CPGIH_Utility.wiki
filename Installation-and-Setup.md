@@ -46,8 +46,10 @@ conda install -c bioconda -c conda-forge kraken2 shovill seqkit csvtk flye emu r
 
 # download autocycler_and_flye.py script 
 wget https://raw.githubusercontent.com/rrwick/Autocycler/refs/heads/main/pipelines/Fast_Autocycler_with_Flye_fallback_by_Ryan_Wick/autocycler_and_flye.py -O $CONDA_PREFIX/bin/autocycler_and_flye.py
+
+# give yourself permission to run the autocycler script
+chmod +x $CONDA_PREFIX/bin/autocycler_and_flye.py
 ```
-You may have to check that you have execute permissions for autocycler_and_flye.py before running the pipeline.
 
 A potential sticking point when running the script for QC of ONT and Illumina isolates data is generating the kraken2 top3 species report.  
 This uses GNU awk (`gawk`) which is not standard on some flavours of Linux. If your OS does not have this available then you can install it using 
