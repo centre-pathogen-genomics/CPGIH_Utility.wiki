@@ -1,46 +1,98 @@
-### Conda
-Conda is a tool for managing software and creating isolated environments, making it easy to install and run programs without conflicts. It works across different operating systems and supports languages like Python and R.
+# Installing Conda
 
-In bioinformatics, Conda is especially useful because it allows you to install complex tools without needing admin access. The Bioconda repository provides hundreds of bioinformatics programs, like Kraken2, SPAdes, and SAMtools, with simple installation commands. Conda helps keep software versions organized, making it easier to run and share reproducible analysis pipelines.  
+## Contents
+- [What is conda?](#what-is-conda)
+- [Step 1: Download the installer](#step-1-download-the-installer)
+- [Step 2: Run the installer](#step-2-run-the-installer)
+- [Step 3: Set up conda](#step-3-set-up-conda)
+- [Step 4: Set up Bioconda](#step-4-set-up-bioconda)
+- [Step 5: Check it worked](#step-5-check-it-worked)
+- [Apple Silicon Macs (M1/M2/M3/M4)](#apple-silicon-macs-m1m2m3m4)
 
-Here we are going to install Miniconda - a minimalist version of anaconda with does not come with any pre-installed software packages (we will be downloading and installing these manually from Bioconda). For more information, see the miniconda homepage [here](https://www.anaconda.com/docs/getting-started/miniconda/main).  
+## What is conda?
 
-There will be different installation steps depending on the operating system you are using (Windows, macOS, Linux). Here, we assume you are using either a Linux machine/server or running Linux through WSL2. The [miniconda documentation](https://www.anaconda.com/docs/getting-started/miniconda/install#quickstart-install-instructions) will provide alternate instructions for the other operating systems.
+Conda installs software into isolated "environments", so different programs don't conflict with each other. You don't need admin access to use it.
 
-***
+[Bioconda](https://bioconda.github.io/) is a collection of over 10,000 bioinformatics tools, such as Kraken2, SPAdes and SAMtools, that can be installed with conda.
 
-### Instructions
-#### Step 1: Make an install directory
-The best place to do this is usually your home directory
+We use **Miniconda**, a minimal version of conda that comes without extra software. We install the tools we need from Bioconda instead. More information: [Miniconda homepage](https://www.anaconda.com/docs/getting-started/miniconda/main).
+
+These instructions work on **Mac**, **Linux** and **Windows (through WSL)**. Windows users: complete [[Installation]] Step 1 first, then run everything below in the **Ubuntu** window.
+
+## Step 1: Download the installer
+
 ```bash
-cd ~
-mkdir ~/miniconda3/
+# create a folder for conda in your home folder
+mkdir -p ~/miniconda3
+
+# work out which installer your computer needs (Mac or Linux, Intel or ARM)
+OS=$(uname); [ "$OS" = "Darwin" ] && OS=MacOSX
+
+# download the installer
+curl -L "https://repo.anaconda.com/miniconda/Miniconda3-latest-${OS}-$(uname -m).sh" -o ~/miniconda3/miniconda.sh
 ```
 
-#### Step 2: Download the miniconda installer
-```bash
-curl https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -o ~/miniconda3/miniconda.sh
-```
-Note: this command will probably work if you're using WSL on a new Windows PC (or an older Mac with an intel CPU) - if you are using another operating system then consult the miniconda documentation linked above and look for the most appropriate conda installer [here](https://repo.anaconda.com/miniconda/).
+**Installing from a USB?** Copy `miniconda.sh` from the USB into `~/miniconda3` instead of running the two commands after `mkdir`.
 
-If you are trying to do this from a pre-loaded external hard drive, you can copy miniconda.sh into this folder from the hard drive into ~/miniconda3/
+## Step 2: Run the installer
 
-#### Step 3: Run the installer script
 ```bash
+# install conda into the miniconda3 folder
 bash ~/miniconda3/miniconda.sh -b -u -p ~/miniconda3
-```
 
-#### Step 4: Remove installer
-```bash
+# delete the installer - it's no longer needed
 rm ~/miniconda3/miniconda.sh
 ```
 
-#### Step 5: Refresh your shell
+## Step 3: Set up conda
+
 ```bash
+# turn on conda for this terminal window
 source ~/miniconda3/bin/activate
+
+# make conda turn on automatically in every new terminal window
+conda init --all
 ```
 
-#### Step 6: Initialise conda - this will modify your PATH so that it knows where to find `conda` commands and will make it so conda is activated every time you open the terminal
+**Close the terminal and open a new one.** You should now see `(base)` at the start of your command line.
+
+## Step 4: Set up Bioconda
+
+Run this once. It tells conda where to find bioinformatics software.
+
 ```bash
-conda init --all
-``` 
+conda config --add channels bioconda
+conda config --add channels conda-forge
+conda config --set channel_priority strict
+
+# stop using Anaconda's default channel (not needed, and may require a paid licence for large organisations)
+conda config --remove channels defaults
+```
+
+## Step 5: Check it worked
+
+```bash
+conda --version
+```
+
+If this prints a version number, conda is installed. You can now go back to [[Installation]] and create an environment.
+
+**Important:** don't install tools into `(base)`. Always create a separate environment for your tools, as shown on the [[Installation]] page. Installing into `base` can break conda.
+
+## Apple Silicon Macs (M1/M2/M3/M4)
+
+Some Bioconda tools aren't yet available for Apple Silicon. If you get a `PackagesNotFoundError`, create your environment in Intel mode instead. Your Mac will run those tools through Rosetta, Apple's translation software.
+
+```bash
+# install Rosetta (only needed once)
+softwareupdate --install-rosetta --agree-to-license
+
+# create the environment in Intel mode
+CONDA_SUBDIR=osx-64 conda create -n cpgih_utility -y
+conda activate cpgih_utility
+
+# make this environment always use Intel mode
+conda config --env --set subdir osx-64
+```
+
+Then continue with the install commands on the [[Installation-and-setup]] page.
