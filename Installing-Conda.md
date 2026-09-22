@@ -17,7 +17,7 @@ Conda installs software into isolated "environments", so different programs don'
 
 We use **Miniconda**, a minimal version of conda that comes without extra software. We install the tools we need from Bioconda instead. More information: [Miniconda homepage](https://www.anaconda.com/docs/getting-started/miniconda/main).
 
-These instructions work on **Mac**, **Linux** and **Windows (through WSL)**. Windows users: complete [[Installation]] Step 1 first, then run everything below in the **Ubuntu** window.
+These instructions work on **Mac**, **Linux** and **Windows (through WSL)**. Windows users: complete [[Installation-and-setup]] Step 1 first, then run everything below in the **Ubuntu** window.
 
 ## Step 1: Download the installer
 
@@ -75,9 +75,9 @@ conda config --remove channels defaults
 conda --version
 ```
 
-If this prints a version number, conda is installed. You can now go back to [[Installation]] and create an environment.
+If this prints a version number, conda is installed. You can now go back to [[Installation-and-setup]] and create an environment.
 
-**Important:** don't install tools into `(base)`. Always create a separate environment for your tools, as shown on the [[Installation]] page. Installing into `base` can break conda.
+**Important:** don't install tools into `(base)`. Always create a separate environment for your tools, as shown on the [[Installation-and-setup]] page. Installing into `base` can break conda.
 
 ## Apple Silicon Macs (M1/M2/M3/M4)
 
