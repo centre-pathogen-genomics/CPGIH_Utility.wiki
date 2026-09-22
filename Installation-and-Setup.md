@@ -1,61 +1,90 @@
-### FOR WINDOWS COMPUTERS ONLY
-If you are using a Windows computer, you must install [WSL](https://learn.microsoft.com/en-us/windows/wsl/install) to use these commands. This can be done in Powershell
+## Contents
+- [Which steps do I need?](#which-steps-do-i-need)
+- [Step 1: Windows users only – install WSL](#step-1-windows-users-only--install-wsl)
+- [Step 2: Download the tools](#step-2-download-the-tools)
+- [Step 3a: CPG server users – use an existing environment](#step-3a-cpg-server-users--use-an-existing-environment)
+- [Step 3b: Everyone else – create a conda environment](#step-3b-everyone-else--create-a-conda-environment)
+- [Step 4: Check it worked](#step-4-check-it-worked)
 
-```bash
-# install wsl (WINDOWS ONLY) so that you can use the same commands as mac/linux machines
-wsl --install
-wsl.exe -d Ubuntu
+## Which steps do I need?
+
+| Your computer | Steps |
+|---|---|
+| Windows | 1, 2, 3b, 4 |
+| Mac or Linux | 2, 3b, 4 |
+| CPG server | 2, 3a, 4 |
+
+Text in grey boxes is a command. Copy it into your terminal and press Enter. Lines starting with `#` are comments explaining the command and are not run.
+
+## Step 1: Windows users only – install WSL
+
+WSL lets Windows run the same commands as Mac and Linux. [More information](https://learn.microsoft.com/en-us/windows/wsl/install).
+
+1. Open the Start menu, search **PowerShell**, right-click it and choose **Run as administrator**.
+2. Run:
+```powershell
+   wsl --install
 ```
+3. Restart your computer when asked.
+4. Open **Ubuntu** from the Start menu and create a username and password when prompted.
 
-### FOR ALL COMPUTERS
-Then for all computers, the first thing you need to do is clone this repository to your local machine/server (copy the code and script from this website to the computer where they will be run).  
+**Important:** all remaining commands on this page must be run in the **Ubuntu** window, not PowerShell. When installing conda, choose the **Linux** version.
 
-You can copy these to any directory (folder), but for the purposes of this documentation we will do it in a new directory called `Tools/` in your home directory (`~`).  
+## Step 2: Download the tools
+
+This copies the code from this website onto your computer. We put it in a folder called `Tools` in your home folder (`~` is shorthand for your home folder).
 
 ```bash
-# create directory/folder to store repository locally
-mkdir ~/Tools/
+# create the Tools folder (does nothing if it already exists)
+mkdir -p ~/Tools
 
-# clone repository to newly created directory
+# download ("clone") the code into it
 git clone https://github.com/centre-pathogen-genomics/CPGIH_Utility.git ~/Tools/CPGIH_Utility
 ```
 
-If trying to install from a pre-loaded USB, you can copy the CPGIH_Utility directory from the hard drive into the Tools directory you just created.
+**Installing from a USB?** Copy the `CPGIH_Utility` folder from the USB into `~/Tools` instead of running `git clone`.
 
-You now have the files needed to run this code downloaded onto your computer - make sure you know where it is downloaded to! We will assume that it is in this folder for the rest of the code, however if it is somewhere else, you will have to change the code to direct it to where your repository is located.
+The rest of this wiki assumes the code is in `~/Tools/CPGIH_Utility`. If you put it somewhere else, change that path in any commands you copy.
 
-### FOR CPG SERVERS
+## Step 3a: CPG server users – use an existing environment
 
-If you are using the CPG servers is it easiest to just load Calum or Taylor's conda environments. This will set all the paths correctly. 
+The software is already installed. Activate it with:
 
 ```bash
 conda activate /home/cwwalsh/miniconda3/envs/cpgih_utility
 ```
 
-Alternatively you can make your own conda environment, see below.
+Then go to [Step 4](#step-4-check-it-worked).
 
-### SETTING UP CONDA 
+## Step 3b: Everyone else – create a conda environment
 
-Follow this link for more information on [[Installing Conda]]
-Once conda is installed, you can come back here and create an environment as below.
-
-Following these steps should give you a single environment that does everything - you will need to install your own databases for [Kraken2](https://benlangmead.github.io/aws-indexes/k2) (and [emu](https://github.com/treangenlab/emu) if needed) or modify the scripts to use existing ones.  A guide to downloading databases is provided at [[Downloading and installing databases]]).
-
-### CREATING A CONDA ENVIRONMENT
+Conda installs all the required software in one self-contained "environment". If you don't have conda yet, follow [[Installing Conda]] first, then come back.
 
 ```bash
-# create a conda environment into which you will install the software
+# create an empty environment called cpgih_utility
 conda create -n cpgih_utility -y
 
-# activate the conda environment
+# switch into it (you need to do this every time you open a new terminal)
 conda activate cpgih_utility
 
-# install the required software - this might take a while
-conda install -c bioconda -c conda-forge kraken2 shovill seqkit csvtk flye emu rasusa lrge python=3.12.3 autocycler metamdbg miniasm minimap2 minipolish myloasm parallel plassembler=1.8.5 racon raven gawk -y
+# install the software - this can take 10+ minutes
+conda install -c conda-forge -c bioconda kraken2 shovill seqkit csvtk flye emu rasusa lrge python=3.12.3 autocycler metamdbg miniasm minimap2 minipolish myloasm parallel plassembler=1.8.5 racon raven gawk -y
 
-# download the autocycler_and_flye.py script for assembling ONT isolate data
-wget https://raw.githubusercontent.com/rrwick/Autocycler/refs/heads/main/pipelines/Fast_Autocycler_with_Flye_fallback_by_Ryan_Wick/autocycler_and_flye.py -O $CONDA_PREFIX/bin/autocycler_and_flye.py
+# download an extra assembly script into the environment
+# ($CONDA_PREFIX is the folder where the environment lives)
+curl -L -o $CONDA_PREFIX/bin/autocycler_and_flye.py https://raw.githubusercontent.com/rrwick/Autocycler/<COMMIT_HASH>/pipelines/Fast_Autocycler_with_Flye_fallback_by_Ryan_Wick/autocycler_and_flye.py
 
-# give yourself permission to run the autocycler_and_flye.py script
+# allow the script to be run
 chmod +x $CONDA_PREFIX/bin/autocycler_and_flye.py
 ```
+
+Some tools also need reference databases: [Kraken2](https://benlangmead.github.io/aws-indexes/k2), and [emu](https://github.com/treangenlab/emu) if you use it. See [[Downloading and installing databases]].
+
+## Step 4: Check it worked
+
+```bash
+kraken2 --version
+flye --version
+```
+
+If each command prints a version number, you're set up. If you get `command not found`, check that you ran `conda activate` first.
