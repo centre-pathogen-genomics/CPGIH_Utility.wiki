@@ -21,7 +21,7 @@
 ## Opening a terminal
 
 - **Mac:** open **Terminal** (search with Cmd+Space)
-- **Windows:** open **Ubuntu** from the Start menu (see [[Installation]] if you don't have it)
+- **Windows:** open **Ubuntu** from the Start menu (see [[Installation-and-setup]] if you don't have it)
 - **Linux:** open **Terminal**
 
 ## How to use the command boxes
