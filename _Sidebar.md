@@ -4,6 +4,8 @@
 - ### [[Installation and Setup]]
 - ### [[Installing Conda]]
 - ### [[Downloading and installing databases]]
+- ### Quick Start with Wrappers
+    - ### [[Running ONT QC on my computer]]
 - ### Data Processing
     - ### [[ONT FASTQ backup]]
     - ### [[ONT FASTQ merge and rename]]
