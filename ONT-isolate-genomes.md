@@ -158,7 +158,7 @@ The column "final assembly tool used" in `summary.xlsx` shows which assembler wa
 
 ## Understanding the QC results
 
-**Predicted genome size:** LRGE estimates the genome size from the reads. If this is more than 15% different from the typical (median calculated from GTDB genomes with NCBI taxonomy) size for the top species found by Kraken2, the NCBI value is used instead. The column "predicted genome size tool used" shows which one was used.
+**Predicted genome size:** LRGE estimates the genome size from the reads. If this is more than 15% different from the typical (median calculated from GTDB genomes with NCBI taxonomy) size for the top species identified by Kraken2, the NCBI value is used instead. The column "predicted genome size tool used" shows which method was used. Note: a value of `lrge_unverified` means the LRGE estimate was used because a matching species was not found in the database.  
 
 **Mean depth:** total read bases ÷ predicted genome size. This is roughly how many times each position in the genome was sequenced.
 
