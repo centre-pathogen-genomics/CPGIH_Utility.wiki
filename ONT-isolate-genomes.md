@@ -8,6 +8,7 @@
 - [Step 3: Run the script](#step-3-run-the-script)
 - [Worked example](#worked-example)
 - [Output files](#output-files)
+- [How the assembly works](#how-the-assembly-works)
 - [Understanding the QC results](#understanding-the-qc-results)
 - [Errors and troubleshooting](#errors-and-troubleshooting)
 
@@ -18,7 +19,7 @@
 1. Calculates read statistics: number of reads, total bases, read length distribution
 2. Identifies the species present using [Kraken2](https://github.com/DerrickWood/kraken2)
 3. Predicts the genome size using [LRGE](https://github.com/mbhall88/lrge), and checks it against the typical genome size for the species Kraken2 found
-4. Assembles the genome using [Autocycler](https://github.com/rrwick/Autocycler), falling back to [Flye](https://github.com/mikolmogorov/Flye) if Autocycler fails, with [Plassembler](https://github.com/gbouras13/plassembler) to recover plasmids
+4. Assembles the genome using [Autocycler](https://github.com/rrwick/Autocycler), with [Flye](https://github.com/mikolmogorov/Flye) as a fallback, and checks contigs for plasmid matches with [Plassembler](https://github.com/gbouras13/plassembler) (see [How the assembly works](#how-the-assembly-works))
 5. Gives each sample PASS / FLAG / FAIL results for depth, species, assembly size and number of [contigs](https://en.wikipedia.org/wiki/Contig)
 
 All results are combined into one spreadsheet, `summary.xlsx`.
@@ -33,6 +34,7 @@ All results are combined into one spreadsheet, `summary.xlsx`.
 ```
 - **Kraken2 database:** must be downloaded and set up. See [[Downloading and installing databases]].
 - **Internet:** the first time you run the script, it downloads a small table of typical genome sizes. After that, no internet is needed.
+- **Plassembler database:** must be downloaded. See [[Downloading and installing databases]].
 - **Run time:** assembly can take a long time for each sample. Use `nohup` or `tmux` so your job keeps running if you disconnect. See [[General tips]].
 
 ## Step 1: Prepare your FASTQ files
@@ -143,6 +145,16 @@ To view `summary.tsv` in the terminal:
 csvtk pretty -t seq_ont_001_qc/summary.tsv | less -S
 ```
 Use the arrow keys to scroll and press `q` to exit.
+
+## How the assembly works
+
+Each sample is assembled with Ryan Wick's [Fast Autocycler with Flye fallback](https://github.com/rrwick/Autocycler/tree/main/pipelines/Fast_Autocycler_with_Flye_fallback_by_Ryan_Wick) pipeline:
+
+1. **Autocycler (first choice):** the reads are assembled many times using several different assemblers. Autocycler then combines these into a single consensus assembly. Different assemblers make different mistakes, so the consensus is usually more accurate and complete than any one assembly, and small plasmids are more likely to be recovered.
+2. **Flye (fallback):** a single Flye assembly is also made. It is used if Autocycler can't produce a complete assembly of the expected size.
+3. **Plasmid check:** each contig in the final assembly is compared against a database of known plasmids. Results are in `ASSEMBLIES/<sample>_plassembler_summary.tsv`. A match suggests, but does not prove, that a contig is a plasmid.
+
+The column "final assembly tool used" in `summary.xlsx` shows which assembler was used for each sample. An Autocycler assembly is usually a complete genome. A Flye assembly is more likely to be fragmented or contain errors. Common reasons for falling back to Flye are low depth, contamination or a mixed culture. Details for each sample are in `ASSEMBLIES/<sample>/assembly.log`.
 
 ## Understanding the QC results
 
