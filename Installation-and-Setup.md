@@ -68,7 +68,7 @@ conda create -n cpgih_utility -y
 conda activate cpgih_utility
 
 # install the software - this can take 10+ minutes
-conda install -c conda-forge -c bioconda kraken2 shovill seqkit csvtk flye hostile emu rasusa lrge python=3.12.3 autocycler metamdbg miniasm minimap2 minipolish myloasm parallel plassembler=1.8.5 racon raven gawk -y
+conda install -c conda-forge -c bioconda kraken2 bracken shovill seqkit csvtk flye hostile emu rasusa lrge python=3.12.3 autocycler metamdbg miniasm minimap2 minipolish myloasm parallel plassembler=1.8.5 racon raven gawk -y
 
 # download an extra assembly script into the environment
 # ($CONDA_PREFIX is the folder where the environment lives)
