@@ -72,7 +72,7 @@ conda install -c conda-forge -c bioconda kraken2 shovill seqkit csvtk flye hosti
 
 # download an extra assembly script into the environment
 # ($CONDA_PREFIX is the folder where the environment lives)
-curl -L -o $CONDA_PREFIX/bin/autocycler_and_flye.py https://raw.githubusercontent.com/rrwick/Autocycler/<COMMIT_HASH>/pipelines/Fast_Autocycler_with_Flye_fallback_by_Ryan_Wick/autocycler_and_flye.py
+curl -L -o $CONDA_PREFIX/bin/autocycler_and_flye.py https://raw.githubusercontent.com/rrwick/Autocycler/refs/heads/main/pipelines/Fast_Autocycler_with_Flye_fallback_by_Ryan_Wick/autocycler_and_flye.py
 
 # allow the script to be run
 chmod +x $CONDA_PREFIX/bin/autocycler_and_flye.py
