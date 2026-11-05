@@ -33,7 +33,6 @@ All results are combined into one spreadsheet, `summary.xlsx`.
   conda activate cpgih_utility
 ```
 - **Kraken2 database:** must be downloaded and set up. See [[Downloading and installing databases]].
-- **Internet:** the first time you run the script, it downloads a small table of typical genome sizes. After that, no internet is needed.
 - **Plassembler database:** must be downloaded. See [[Downloading and installing databases]].
 - **Run time:** assembly can take a long time for each sample. Use `nohup` or `tmux` so your job keeps running if you disconnect. See [[General tips]].
 
@@ -158,7 +157,7 @@ The column "final assembly tool used" in `summary.xlsx` shows which assembler wa
 
 ## Understanding the QC results
 
-**Predicted genome size:** LRGE estimates the genome size from the reads. If this is more than 15% different from the typical (median calculated from GTDB genomes with NCBI taxonomy) size for the top species identified by Kraken2, the NCBI value is used instead. The column "predicted genome size tool used" shows which method was used. The possible values are: `lrge` (the genome size estimate was deemed accurate for the species and is used), `ncbi` (the estimated genome size was deemed inacurate so the median value from the database was used instead), or `lrge_unverified` (the estimate was used because a matching species was not found in the database).  
+**Predicted genome size:** LRGE estimates the genome size from the reads. If this is more than 15% different from the typical size for the top species identified by Kraken2, the NCBI value is used instead. The typical genome size is pulled from the file `data/prok_species_genome_size_stats.tsv` included in the repository. It is the median of NCBI GenBank assemblies of that species excluding those flagged by NCBI as "atypical". It uses the size calculated from complete assemblies if available, otherwise the median is calculated from all assemblies. The column "predicted genome size tool used" shows which method was used. The possible values are: `lrge` (the genome size estimate was deemed accurate for the species and is used), `ncbi_median_complete`/`ncbi_median_all` (the estimated genome size was deemed inaccurate so the median value from the database was used instead), or `lrge_unverified` (the estimate was used because a matching species was not found in the database).  
 
 **Mean depth:** total read bases ÷ predicted genome size. This is roughly how many times each position in the genome was sequenced.
 
@@ -180,7 +179,7 @@ The script stops with an error if:
 - the input folder does not exist
 - the output folder already exists (choose a new name, or delete the old folder)
 - any FASTQ file listed in the names file does not exist
-- the genome size table is missing and cannot be downloaded (check your internet connection)
+- the genome size table is missing from data/: re-clone or git pull, or set the variable `GSIZEDB` to its location.
 
 **"File sample01 does not exist" but the file is there?** Your names file probably has hidden formatting or blank lines. Run `dos2unix names` and remove any empty lines.
 
