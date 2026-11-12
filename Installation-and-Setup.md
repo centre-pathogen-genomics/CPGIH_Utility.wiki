@@ -70,12 +70,15 @@ conda activate cpgih_utility
 # install the software - this can take 10+ minutes
 conda install -c conda-forge -c bioconda kraken2 bracken shovill seqkit csvtk flye hostile emu rasusa lrge python=3.12.3 autocycler metamdbg miniasm minimap2 minipolish myloasm parallel plassembler=1.8.5 racon raven gawk -y
 
-# download an extra assembly script into the environment
+# download two extra assembly scripts into the environment
 # ($CONDA_PREFIX is the folder where the environment lives)
 curl -L -o $CONDA_PREFIX/bin/autocycler_and_flye.py https://raw.githubusercontent.com/rrwick/Autocycler/refs/heads/main/pipelines/Fast_Autocycler_with_Flye_fallback_by_Ryan_Wick/autocycler_and_flye.py
 
+curl -L -o $CONDA_PREFIX/bin/autocycler_trim_single.py https://raw.githubusercontent.com/rrwick/Autocycler/refs/heads/main/pipelines/Single_assembly_trimming_by_Ryan_Wick/autocycler_trim_single.py
+
 # allow the script to be run
 chmod +x $CONDA_PREFIX/bin/autocycler_and_flye.py
+chmod +x $CONDA_PREFIX/bin/autocycler_trim_single.py 
 ```
 
 Some tools also need reference databases: [Kraken2](https://benlangmead.github.io/aws-indexes/k2), and [emu](https://github.com/treangenlab/emu) if you use it. See [[Downloading and installing databases]].
