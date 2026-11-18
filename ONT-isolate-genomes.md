@@ -115,6 +115,7 @@ seq_ont_001_qc/
 ├── read_stats.tsv
 ├── assembly_stats.tsv
 ├── emptysamples.info
+├── database_versions.txt                 <- Kraken2 and Plassembler databases used
 ├── ASSEMBLIES/
 │   ├── sample01_assembly.fasta           <- final assembly
 │   ├── sample01_plassembler_summary.tsv  <- plasmid summary (if produced)
@@ -134,6 +135,7 @@ seq_ont_001_qc/
 | `summary.tsv` | The same results in text format, with short column names, for use in scripts |
 | `read_stats.tsv` | Read statistics for each sample |
 | `assembly_stats.tsv` | Number of contigs, assembly length and [N50](https://en.wikipedia.org/wiki/N50,_L50,_and_related_statistics#N50) for each sample |
+| `database_versions.txt` | Names of the Kraken2 and Plassembler databases used for this run |
 | `emptysamples.info` | Samples skipped because their FASTQ file contained no reads |
 | `ASSEMBLIES/<sample>_assembly.fasta` | The final genome assembly for each sample |
 | `KRAKEN/top3species.tsv` | The 3 most abundant species in each sample |
