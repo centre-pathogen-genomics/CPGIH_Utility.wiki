@@ -32,44 +32,53 @@ We use **PlusPF-16**, which covers bacteria, archaea, viruses, fungi, protozoa a
 | ~24 GB or more | PlusPF-16 |
 | Less than ~24 GB | PlusPF-8 |
 
-### Step 1: Make a folder for the database
+### Step 1: Choose your database and make a folder for it
 
-```bash
-mkdir -p ~/kraken2_db
-```
+Set `K2DB` to the name of the database you want. The name records where the database came from, its size and its build date (e.g. `k2_pluspf_16_GB_20260626` is PlusPF, 16 GB, built 26 June 2026). The QC scripts record this name in each run's output (`database_versions.txt`), so keep it as is.
 
-### Step 2: Download the database (this will take a while)
-
-Use **one** of these commands.
+Use **one** of these:
 
 PlusPF-16:
 ```bash
-curl -L -o ~/kraken2_db/kraken2_db.tar.gz https://genome-idx.s3.amazonaws.com/kraken/k2_pluspf_16_GB_20260626.tar.gz
+K2DB=k2_pluspf_16_GB_20260626
 ```
 
 PlusPF-8 (for computers with less RAM):
 ```bash
-curl -L -o ~/kraken2_db/kraken2_db.tar.gz https://genome-idx.s3.amazonaws.com/kraken/k2_pluspf_08_GB_20260626.tar.gz
+K2DB=k2_pluspf_08_GB_20260626
 ```
 
-**Installing from a USB?** Copy the database file from the USB into `~/kraken2_db` and rename it `kraken2_db.tar.gz`.
+Then make the folder:
+```bash
+mkdir -p ~/kraken2_db/${K2DB}
+```
+
+`K2DB` only lasts for the current terminal session. If you close the terminal partway through, run the `K2DB=...` line again before continuing.
+
+### Step 2: Download the database (this will take a while)
+
+```bash
+curl -L -o ~/kraken2_db/${K2DB}.tar.gz https://genome-idx.s3.amazonaws.com/kraken/${K2DB}.tar.gz
+```
+
+**Installing from a USB?** Copy the database file from the USB into `~/kraken2_db`. Don't rename it. Set `K2DB` to its name without `.tar.gz` (e.g. `k2_pluspf_16_GB_20260626`).
 
 ### Step 3: Extract the database
 
 ```bash
-tar -xzf ~/kraken2_db/kraken2_db.tar.gz -C ~/kraken2_db
+tar -xzf ~/kraken2_db/${K2DB}.tar.gz -C ~/kraken2_db/${K2DB}
 ```
 
 ### Step 4: Delete the download to save space
 
 ```bash
-rm ~/kraken2_db/kraken2_db.tar.gz
+rm ~/kraken2_db/${K2DB}.tar.gz
 ```
 
 ### Step 5: Check the database works
 
 ```bash
-kraken2-inspect --db ~/kraken2_db | head
+kraken2-inspect --db ~/kraken2_db/${K2DB} | head
 ```
 
 This may take a minute. You should see something like this (the numbers will differ):
@@ -92,7 +101,7 @@ This may take a minute. You should see something like this (the numbers will dif
 This saves the database location in your conda environment, so Kraken2 finds it automatically. Use `$HOME` rather than `~` here, because `~` is not always converted to the full path in this position.
 
 ```bash
-conda env config vars set KRAKEN2_DEFAULT_DB=$HOME/kraken2_db
+conda env config vars set KRAKEN2_DEFAULT_DB=$HOME/kraken2_db/${K2DB}
 ```
 
 You should see:
@@ -117,10 +126,26 @@ conda env config vars list
 You should see something like this (with your own username):
 
 ```text
-KRAKEN2_DEFAULT_DB = /Users/cwwalsh/kraken2_db
+KRAKEN2_DEFAULT_DB = /Users/<username>/kraken2_db/k2_pluspf_16_GB_20260626
 ```
 
 This is now set every time you activate the environment, so you only need to do this once.
+
+### Updating from an older setup
+
+Older versions of this page put the database files straight into `~/kraken2_db`, so the QC output records the database only as `kraken2_db`. To move to the named layout without downloading again, set `K2DB` to the name of the database you downloaded, then run the commands below. If you don't know which version you have, download a new copy with Steps 1 to 8 instead.
+
+```bash
+mkdir -p ~/kraken2_db/${K2DB}
+# move the old database files (everything directly inside ~/kraken2_db) into the new folder
+find ~/kraken2_db -maxdepth 1 -type f -exec mv {} ~/kraken2_db/${K2DB}/ \;
+conda env config vars set KRAKEN2_DEFAULT_DB=$HOME/kraken2_db/${K2DB}
+conda deactivate
+conda activate cpgih_utility
+```
+
+When a new database is released, repeat Steps 1 to 8 with the new name. The old database can stay in its own folder until you delete it.
+
 
 ***
 
