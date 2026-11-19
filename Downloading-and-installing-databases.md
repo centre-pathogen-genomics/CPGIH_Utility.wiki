@@ -40,12 +40,12 @@ Use **one** of these:
 
 PlusPF-16:
 ```bash
-K2DB=k2_pluspf_16_GB_20260626
+K2DB=k2_pluspf_16_GB_20261022
 ```
 
 PlusPF-8 (for computers with less RAM):
 ```bash
-K2DB=k2_pluspf_08_GB_20260626
+K2DB=k2_pluspf_08_GB_20261022
 ```
 
 Then make the folder:
